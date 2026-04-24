@@ -143,76 +143,7 @@
     align-items: center;
     justify-content: center;
   }
-
-  .hero__schedule-preview {
-    width: 100%;
-    max-width: 400px;
-    background-color: var(--color-bg-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: var(--shadow-lg);
-  }
-
-  .schedule-preview__header {
-    padding: var(--space-4) var(--space-5);
-    border-bottom: 1px solid var(--color-border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .schedule-preview__title {
-    font-family: var(--font-display);
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    text-transform: uppercase;
-    color: var(--color-text-primary);
-  }
-
-  .schedule-preview__items {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .schedule-item {
-    display: grid;
-    grid-template-columns: 3.5rem 50% auto;
-    align-items: center;
-    gap: var(--space-4);
-    padding: var(--space-4) var(--space-5);
-    border-bottom: 1px solid var(--color-border);
-    transition: background-color var(--transition-fast);
-  }
-
-  .schedule-item:last-child {
-    border-bottom: none;
-  }
-
-  .schedule-item__time {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    color: var(--color-text-secondary);
-    white-space: nowrap;
-  }
-
-  .schedule-item__info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .schedule-item__name {
-    font-weight: var(--fw-semibold);
-    font-size: var(--fs-sm);
-    color: var(--color-text-primary);
-  }
-
-  .schedule-item__trainer {
-    font-size: var(--fs-xs);
-    color: var(--color-text-secondary);
-  }
-
+  
   /*secções*/
 
   .section {
