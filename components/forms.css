@@ -1,0 +1,60 @@
+ 
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin-bottom: var(--space-5);
+    }
+
+    .form:last-of-type {
+      margin-bottom: var(--space-8);
+    }
+
+    .form > label {
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-semibold);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+    }
+
+    .form > input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-family: var(--font-body);
+      font-size: var(--fs-base);
+      font-weight: var(--fw-regular);
+      color: var(--color-text-primary);
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color var(--transition-fast),
+                  box-shadow var(--transition-fast);
+      box-sizing: border-box;
+    }
+
+    .form > input::placeholder {
+      color: var(--color-text-muted);
+    }
+
+    .form > input:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px var(--color-accent-glow);
+    }
+
+    .form-forgot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: var(--space-2);
+    }
+
+    .form-forgot a {
+      font-size: var(--fs-xs);
+      color: var(--color-text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .form-forgot a:hover {
+      color: var(--color-accent);
+    }
