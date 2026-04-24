@@ -1,0 +1,117 @@
+@layer components {
+
+  /* tablet */
+  @media (max-width: 992px) {
+    .nav__links {
+      gap: var(--space-4);
+    }
+
+    .hero__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      text-align: center;
+    }
+
+    .hero__cta {
+      justify-content: center;
+    }
+
+    .hero__sub {
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .hero__stats {
+      justify-content: center;
+    }
+
+    .features-grid {
+      grid-template-columns: repeat(2, 50%);
+    }
+
+    .footer__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* iphone < isto < tablet grandao */
+  @media (max-width: 768px) {
+    .nav {
+      height: auto;
+      padding-block: var(--space-2);
+    }
+
+    .nav__inner {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-4);
+      padding-block: var(--space-3);
+    }
+
+    .nav__links {
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      padding-bottom: var(--space-2);
+    }
+
+    .nav__actions {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .hero {
+      padding-top: 150px;
+      min-height: auto;
+    }
+
+    .hero__heading {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+    }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-section__inner {
+      flex-direction: column;
+      text-align: center;
+      gap: var(--space-6);
+    }
+
+    .cta-section__inner>div:last-child {
+      justify-content: center;
+    }
+
+    .footer__grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: var(--space-8);
+    }
+
+    .footer__bottom {
+      flex-direction: column;
+      text-align: center;
+      justify-content: center;
+      gap: var(--space-4);
+    }
+
+    .footer__brand-desc {
+      margin-inline: auto;
+    }
+  }
+
+  /* small iphone */
+  @media (max-width: 480px) {
+    .hero__stats {
+      flex-direction: column;
+      gap: var(--space-6);
+      align-items: center;
+    }
+
+    .stat {
+      text-align: center;
+    }
+  }
+}
