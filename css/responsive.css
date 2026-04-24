@@ -100,6 +100,24 @@
     .footer__brand-desc {
       margin-inline: auto;
     }
+
+    .reviews.grid {
+      grid-template-rows: auto;
+    }
+
+    .review-content {
+      font-size: var(--fs-md);
+      padding-top: var(--space-3);
+    }
+
+    .review-name {
+      font-size: var(--fs-lg);
+    }
+
+    .review-pfp {
+      width: 3em;
+      height: 3em;
+    }
   }
 
   /* small iphone */
@@ -114,4 +132,22 @@
       text-align: center;
     }
   }
+
+    .reviews.grid {
+      grid-template-rows: auto;
+    }
+
+    .review-content {
+      font-size: var(--fs-sm);
+      padding-top: var(--space-3);
+    }
+
+    .review-name {
+      font-size: var(--fs-md);
+    }
+
+    .review-pfp {
+      width: 2em;
+      height: 2em;
+    }
 }
