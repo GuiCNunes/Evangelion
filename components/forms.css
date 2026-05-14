@@ -43,18 +43,18 @@
       box-shadow: 0 0 0 3px var(--color-accent-glow);
     }
 
-    .form-forgot {
+    .form.forgot {
       display: flex;
       justify-content: flex-end;
       margin-top: var(--space-2);
     }
 
-    .form-forgot a {
+    .form.forgot a {
       font-size: var(--fs-xs);
       color: var(--color-text-secondary);
       transition: color var(--transition-fast);
     }
 
-    .form-forgot a:hover {
+    .form.forgot a:hover {
       color: var(--color-accent);
     }

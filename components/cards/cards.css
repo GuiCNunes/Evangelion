@@ -14,7 +14,7 @@
   box-shadow: var(--shadow-md);
 }
 
-.card > header{
+.card > header {
   padding: var(--space-8) var(--space-8) var(--space-6);
   border-bottom: 1px solid var(--color-border);
 }
@@ -38,8 +38,12 @@
   color: var(--color-text-primary);
   line-height: var(--lh-xs);
 }
-.card__body {
+.card > .content {
   padding: var(--space-8);
+}
+
+.card.wide {
+  width: 100%;
 }
 
 .card > footer {
