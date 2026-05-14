@@ -1,34 +1,39 @@
+<?php function drawHeader() { ?>
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="EVANGELION" />
-  <title>EVANGELION | Gym Management Platform</title>
-  <link rel="stylesheet" href="style.css"/>  
-</head>
-<body>
-  <header>
-    <nav class="nav">
-      <div class="nav__inner">
-          <a href="index.html" class="nav__logo">
-          <span class="nav__logo-text">EV<span>ANGELION</span></span>
-        </a>
-        <ul class="nav__links">
-          <li><a href="index.html" class="nav__link nav__link--active">Home</a></li>
-          <li><a href="index.html" class="nav__link">Schedule</a></li>
-          <li><a href="index.html" class="nav__link">Trainers</a></li>
-          <li><a href="index.html" class="nav__link">Equipment</a></li>
-          <li><a href="pages/reviews.html" class="nav__link">Reviews</a></li>
-        </ul>
-        <div class="nav__actions">
-          <a href="pages/login.html" class="btn ghost sm">Log In</a>
-          <a href="pages/login.html" class="btn primary sm">Join Now</a>
-        </div>
-      </div>     
-    </nav>
-  </header>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="EVANGELION" />
+    <title>EVANGELION | Gym Management Platform</title>
+    <link rel="stylesheet" href="../style.css"/>  
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <div class="nav__inner">
+            <a href="index.php" class="nav__logo">
+            <span class="nav__logo-text">EV<span>ANGELION</span></span>
+          </a>
+          <ul class="nav__links">
+            <li><a href="index.php" class="nav__link nav__link--active">Home</a></li>
+            <li><a href="index.php" class="nav__link">Schedule</a></li>
+            <li><a href="index.php" class="nav__link">Trainers</a></li>
+            <li><a href="index.php" class="nav__link">Equipment</a></li>
+            <li><a href="../pages/reviews.html" class="nav__link">Reviews</a></li>
+          </ul>
+          <div class="nav__actions">
+            <a href="pages/login.php" class="btn ghost sm">Log In</a>
+            <a href="pages/login.php" class="btn primary sm">Join Now</a>
+          </div>
+        </div>     
+      </nav>
+    </header>
 
+    
+<?php } ?>
+
+<?php function drawHero() { ?>
   <main>
     <section class="hero">
       <div class="container">
@@ -44,20 +49,20 @@
               EVANGELION brings together members and trainers in one platform.
             </p>
             <div class="hero__cta">
-              <a href="index.html" class="btn primary lg">Start Your Journey</a>
+              <a href="index.php" class="btn primary lg">Start Your Journey</a>
             </div>
             <section class="hero__stats">
               <article class="stat">
-                <span class="stat__value">67+</span>
-                <span class="stat__label">members</span>
+                <span >67+</span>
+                <p>members</p>
               </article>
               <article class="stat">
-                <span class="stat__value">1.6M</span>
-                <span class="stat__label">Kgs lifted</span>
+                <span >1.6M</span>
+                <p>Kgs lifted</p>
               </article>
               <article class="stat">
-                <span class="stat__value">12</span>
-                <span class="stat__label">trainers</span>
+                <span >12</span>
+                <p>trainers</p>
               </article>
             </section>
           </div>
@@ -94,9 +99,10 @@
                     <span>André Restivo</span>
                   </div>
                 </li>
-              <div class="card__footer">
-                <a href="index.html" class="btn ghost sm" style="width: 100%;">View Full Schedule</a>
-              </div>
+              </ul>
+              <footer>
+                <a href="index.php" class="btn ghost sm" style="width: 100%;">View Full Schedule</a>
+              </footer>
             </div>
           </div>
 
@@ -149,15 +155,16 @@
             <p class="cta-section__sub">Join hundreds of members training smarter.</p>
           </div>
           <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
-            <a href="pages/login.html" class="btn lg inverse">Create Account</a>
-            <a href="pages/login.html" class="btn lg ghost inverse">Log In</a>
+            <a href="pages/login.html" class="btn lg ghost inverse">Create Account</a>
+            <a href="pages/login.php" class="btn lg inverse">Log In</a>
           </div>
         </div>
       </div>
     </section>
-  </main>
-  <!-- footer-->
-  <footer class="footer">
+<?php } ?>
+
+<?php function drawFooter() { ?>
+    <footer class="footer">
     <div class="container">
       <div class="footer__grid">
         <div>
@@ -169,24 +176,24 @@
         <nav>
           <p class="footer__col-title">Platform</p>
           <ul class="footer__links">
-            <li><a href="index.html" class="footer__link">Class Schedule</a></li>
-            <li><a href="index.html" class="footer__link">Trainers</a></li>
-            <li><a href="index.html" class="footer__link">Equipment</a></li>
+            <li><a href="index.php" class="footer__link">Class Schedule</a></li>
+            <li><a href="index.php" class="footer__link">Trainers</a></li>
+            <li><a href="index.php" class="footer__link">Equipment</a></li>
           </ul>
         </nav>
         <nav>
           <p class="footer__col-title">Account</p>
           <ul class="footer__links">
-            <li><a href="pages/login.html" class="footer__link">Register</a></li>
-            <li><a href="pages/login.html" class="footer__link">Log In</a></li>
-            <li><a href="index.html" class="footer__link">My Profile</a></li>
+            <li><a href="pages/login.php" class="footer__link">Register</a></li>
+            <li><a href="pages/login.php" class="footer__link">Log In</a></li>
+            <li><a href="index.php" class="footer__link">My Profile</a></li>
           </ul>
         </nav>
         <nav>
           <p class="footer__col-title">Info</p>
           <ul class="footer__links" >
-            <li><a href="index.html" class="footer__link">About EVANGELION</a></li>
-            <li><a href="index.html" class="footer__link">Contact Us</a></li>
+            <li><a href="index.php" class="footer__link">About EVANGELION</a></li>
+            <li><a href="index.php" class="footer__link">Contact Us</a></li>
           </ul>
         </nav>
       </div>
@@ -197,3 +204,4 @@
   </footer>
 </body>
 </html>
+<?php } ?>
