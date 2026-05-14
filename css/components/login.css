@@ -1,17 +1,12 @@
-.login-page {
+.login-main {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   background-color: var(--color-bg);
   padding-top: var(--nav-height);
-}
-.login-main {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   padding-block: var(--space-20);
-}
-.login-card__body {
-  padding: var(--space-8);
 }
