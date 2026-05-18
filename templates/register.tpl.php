@@ -13,7 +13,7 @@
             type="text"
             id="name"
             name="name"
-            placeholder="Your Full Name"
+            placeholder="Jonh Doe"
             autocomplete="name"
             required
           />
@@ -24,7 +24,7 @@
             type="text"
             id="username"
             name="username"
-            placeholder="yourhandle"
+            placeholder="jonhDoe"
             autocomplete="username"
             required
           />
