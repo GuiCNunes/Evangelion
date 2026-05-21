@@ -172,9 +172,6 @@
         <nav>
           <p class="footer__col-title">Account</p>
           <ul class="footer__links">
-            <li><a href="pages/login.php" class="footer__link">Register</a></li>
-            <li><a href="pages/login.php" class="footer__link">Log In</a></li>
-            <li><a href="index.php" class="footer__link">My Profile</a></li>
             <li><a href="register.php" class="footer__link">Register</a></li>
             <li><a href="login.php" class="footer__link">Log In</a></li>
             <li><a href="index.php" class="footer__link">My Profile</a></li>
