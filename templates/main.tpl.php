@@ -1,4 +1,4 @@
-<?php function drawHeader() { ?>
+<?php function drawHeader(?Session $session = null, string $activePage = 'home') { ?>
 <!DOCTYPE html>
 <html lang="en-US">
   <head>
@@ -6,34 +6,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="EVANGELION" />
     <title>EVANGELION | Gym Management Platform</title>
-    <link rel="stylesheet" href="../style.css"/>  
+    <link rel="stylesheet" href="../style.css"/>
   </head>
   <body>
     <header>
       <nav class="nav">
         <div class="nav__inner">
-            <a href="index.php" class="nav__logo">
+          <a href="index.php" class="nav__logo">
             <span class="nav__logo-text">EV<span>ANGELION</span></span>
           </a>
           <ul class="nav__links">
-            <li><a href="index.php" class="nav__link nav__link--active">Home</a></li>
-            <li><a href="index.php" class="nav__link">Schedule</a></li>
-            <li><a href="index.php" class="nav__link">Trainers</a></li>
-            <li><a href="index.php" class="nav__link">Equipment</a></li>
-            <li><a href="../pages/reviews.html" class="nav__link">Reviews</a></li>
+            <li><a href="index.php"   class="nav__link <?= $activePage === 'home'    ? 'nav__link--active' : '' ?>">Home</a></li>
+            <li><a href="index.php"   class="nav__link <?= $activePage === 'schedule' ? 'nav__link--active' : '' ?>">Schedule</a></li>
+            <li><a href="index.php"   class="nav__link <?= $activePage === 'trainers' ? 'nav__link--active' : '' ?>">Trainers</a></li>
+            <li><a href="index.php"   class="nav__link <?= $activePage === 'equipment' ? 'nav__link--active' : '' ?>">Equipment</a></li>
+            <li><a href="reviews.php" class="nav__link <?= $activePage === 'reviews' ? 'nav__link--active' : '' ?>">Reviews</a></li>
           </ul>
           <div class="nav__actions">
-            <a href="pages/login.php" class="btn ghost sm">Log In</a>
-            <a href="pages/login.php" class="btn primary sm">Join Now</a>
+            <?php if ($session && $session->isLoggedIn()): ?>
+              <span class="nav__link">Hello, <?= htmlspecialchars($session->getName()) ?></span>
+              <a href="../actions/action_logout.php" class="btn ghost sm">Log Out</a>
+            <?php else: ?>
+              <a href="../pages/login.php" class="btn ghost sm">Log In</a>
+              <a href="../pages/register.php" class="btn primary sm">Join Now</a>
+            <?php endif; ?>
           </div>
-        </div>     
+        </div>
       </nav>
     </header>
 
-    
+
 <?php } ?>
 
-<?php function drawHero() { ?>
+<?php function drawHero(array $classes = [], int $memberCount = 0, int $trainerCount = 0) { ?>
   <main>
     <section class="hero">
       <div class="container">
@@ -49,57 +54,41 @@
               EVANGELION brings together members and trainers in one platform.
             </p>
             <div class="hero__cta">
-              <a href="index.php" class="btn primary lg">Start Your Journey</a>
+              <a href="../pages/index.php" class="btn primary lg">Start Your Journey</a>
             </div>
             <section class="hero__stats">
               <article class="stat">
-                <span >67+</span>
+                <span><?= $memberCount ?>+</span>
                 <p>members</p>
               </article>
               <article class="stat">
-                <span >1.6M</span>
+                <span>1.6M</span>
                 <p>Kgs lifted</p>
               </article>
               <article class="stat">
-                <span >12</span>
+                <span><?= $trainerCount ?></span>
                 <p>trainers</p>
               </article>
             </section>
           </div>
-          <!-- horario preview -->
           <div class="hero__visual">
-            <div class="card" id = "schedule">
-              <header class>Todays's classes</header>
-              <ul>
-                <li >
-                  <header>07:00</header>
-                  <div class="info">
-                    <p>BJJ</p>
-                    <span>Guilherme Nunes</span>
-                  </div>
-                </li>
-                <li >
-                  <header>09:30</header>
-                  <div class="info">
-                    <p>Yoga</p>
-                    <span>Carlos Costa</span>
-                  </div>
-                </li>
-                <li >
-                  <header>11:00</header>
-                  <div class="info">
-                    <p>Boxe</p>
-                    <span>Oliri</span>
-                  </div>
-                </li>
-                <li >
-                  <header>14:00</header>
-                  <div class="info">
-                    <p>Strength</p>
-                    <span>André Restivo</span>
-                  </div>
-                </li>
-              </ul>
+            <div class="card" id="schedule">
+              <header>Today's classes</header>
+              <?php if (empty($classes)): ?>
+                <p style="padding: 1rem; color: var(--color-muted, #888);">No classes scheduled today.</p>
+              <?php else: ?>
+                <ul>
+                  <?php foreach ($classes as $class): ?>
+                    <li>
+                      <header><?= htmlspecialchars($class->startTime) ?></header>
+                      <div class="info">
+                        <p><?= htmlspecialchars($class->name) ?></p>
+                        <span><?= htmlspecialchars($class->trainerName ?? 'TBA') ?></span>
+                      </div>
+                    </li>
+                  <?php endforeach; ?>
+                </ul>
+              <?php endif; ?>
               <footer>
                 <a href="index.php" class="btn ghost sm" style="width: 100%;">View Full Schedule</a>
               </footer>
@@ -109,7 +98,6 @@
         </div>
       </div>
     </section>
-    <!-- features -->
     <section class="section section--alt">
       <div class="container">
         <div class="section-header">
@@ -146,7 +134,6 @@
         </div>
       </div>
     </section>
-    <!-- cta (chamar para ação) -->
     <section class="cta-section">
       <div class="container">
         <div class="cta-section__inner">
@@ -155,8 +142,9 @@
             <p class="cta-section__sub">Join hundreds of members training smarter.</p>
           </div>
           <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
-            <a href="pages/login.html" class="btn lg ghost inverse">Create Account</a>
-            <a href="pages/login.php" class="btn lg inverse">Log In</a>
+
+            <a href="register.php" class="btn lg ghost inverse">Create Account</a>
+            <a href="login.php" class="btn lg inverse">Log In</a>
           </div>
         </div>
       </div>
@@ -187,11 +175,14 @@
             <li><a href="pages/login.php" class="footer__link">Register</a></li>
             <li><a href="pages/login.php" class="footer__link">Log In</a></li>
             <li><a href="index.php" class="footer__link">My Profile</a></li>
+            <li><a href="register.php" class="footer__link">Register</a></li>
+            <li><a href="login.php" class="footer__link">Log In</a></li>
+            <li><a href="index.php" class="footer__link">My Profile</a></li>
           </ul>
         </nav>
         <nav>
           <p class="footer__col-title">Info</p>
-          <ul class="footer__links" >
+          <ul class="footer__links">
             <li><a href="index.php" class="footer__link">About EVANGELION</a></li>
             <li><a href="index.php" class="footer__link">Contact Us</a></li>
           </ul>

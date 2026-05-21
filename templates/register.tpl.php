@@ -1,4 +1,4 @@
-<?php function drawRegister() { ?>
+<?php function drawRegister(?Session $session = null) { ?>
 <main class="login-main">
   <div class="card wide">
     <header>
@@ -6,11 +6,16 @@
       <h1>create account</h1>
     </header>
     <div class="content">
-      <form method="post" action="#">
+      <?php if ($session): foreach ($session->getMessages() as $msg): ?>
+        <p class="form-message form-message--<?= htmlspecialchars($msg['type']) ?>">
+          <?= htmlspecialchars($msg['text']) ?>
+        </p>
+      <?php endforeach; endif; ?>
+      <form method="post" action="../actions/action_register.php">
         <div class="form">
           <label for="name">Full Name</label>
           <input
-            type="text"
+            type="text"No classes scheduled today.
             id="name"
             name="name"
             placeholder="Jonh Doe"
