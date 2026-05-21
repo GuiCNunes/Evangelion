@@ -1,6 +1,5 @@
 @layer components {
 
-  /* nav */
   .nav {
     position: fixed;
     top: 0;
@@ -74,8 +73,6 @@
     gap: var(--space-3);
   }
 
-  /*hero*/
-
   .hero {
     position: relative;
     min-height: 100vh;
@@ -145,8 +142,6 @@
     justify-content: center;
   }
 
-  /*secções*/
-
   .section {
     padding-block: var(--space-10);
   }
@@ -154,8 +149,6 @@
   .section--alt {
     background-color: var(--color-bg-alt);
   }
-
-  /*features */
 
   .features-grid {
     display: grid;
@@ -197,8 +190,6 @@
     line-height: var(--lh-big);
   }
 
-  /* cta */
-
   .cta-section {
     position: relative;
     overflow: hidden;
@@ -230,8 +221,6 @@
     margin-top: var(--space-3);
     font-weight: var(--fw-medium);
   }
-
-  /*footer */
 
   .footer {
     background-color: var(--color-bg);

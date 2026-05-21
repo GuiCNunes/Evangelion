@@ -1,6 +1,5 @@
 @layer components {
 
-  /* tablet */
   @media (max-width: 992px) {
     .nav__links {
       gap: var(--space-4);
@@ -34,7 +33,6 @@
     }
   }
 
-  /* iphone < isto < tablet grandao */
   @media (max-width: 768px) {
     .nav {
       height: auto;
@@ -120,7 +118,6 @@
     }
   }
 
-  /* small iphone */
   @media (max-width: 480px) {
     .hero__stats {
       flex-direction: column;

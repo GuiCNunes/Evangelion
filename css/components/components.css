@@ -1,8 +1,6 @@
 
-
 @layer components {
 
-  /* ---- container ---- */
   .container {
     width: 100%;
     max-width: var(--max-width);
@@ -10,7 +8,6 @@
     padding-inline: var(--content-padding);
   }
 
-  /* ---- section header ---- */
   .section-header {
     display: flex;
     align-items: flex-end;
