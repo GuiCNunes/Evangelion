@@ -15,7 +15,7 @@
     font-family: var(--font-display);
     font-size: var(--fs-3xl);
     font-weight: var(--fw-black);
-    line-height: var(--lh-xs);
+    line-height: var(--lh-tight);
     letter-spacing: var(--ls-tight);
     text-transform: uppercase;
   }
@@ -24,7 +24,7 @@
     font-family: var(--font-display);
     font-size: var(--fs-2xl);
     font-weight: var(--fw-bold);
-    line-height: var(--lh-small);
+    line-height: var(--lh-snug);
     text-transform: uppercase;
   }
 
@@ -32,17 +32,17 @@
     font-family: var(--font-display);
     font-size: var(--fs-xl);
     font-weight: var(--fw-bold);
-    line-height: var(--lh-small);
+    line-height: var(--lh-snug);
   }
 
   h4 {
     font-family: var(--font-body);
     font-size: var(--fs-md);
     font-weight: var(--fw-semibold);
-    line-height: var(--lh-small);
+    line-height: var(--lh-snug);
   }
 
-  .text-label {
+  .label {
     font-family: var(--font-body);
     font-size: var(--fs-xs);
     font-weight: var(--fw-semibold);
@@ -51,24 +51,24 @@
     color: var(--color-text-secondary);
   }
 
-  .text-mono {
+  .mono {
     font-family: var(--font-mono);
     font-size: var(--fs-sm);
   }
 
-  .text-accent {
+  .accent {
     color: var(--color-accent);
   }
 
-  .text-muted {
+  .muted {
     color: var(--color-text-secondary);
   }
 
-  .text-sm {
+  .textsm {
     font-size: var(--fs-sm);
   }
 
-  .text-xs {
+  .textxs {
     font-size: var(--fs-xs);
   }
 }
