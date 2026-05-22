@@ -1,4 +1,10 @@
 <?php
+  declare(strict_types = 1);
+
+  require_once(__DIR__ . '/../utils/session.php');
+?>
+
+<?php
 function renderStars(int $rating, string $class = '') : string {
     return '<span class="stars ' . htmlspecialchars($class) . '">'
          . str_repeat('★', $rating)

@@ -1,3 +1,9 @@
+<?php
+  declare(strict_types = 1);
+
+  require_once(__DIR__ . '/../utils/session.php');
+?>
+
 <?php function drawHeader(?Session $session = null, string $activePage = 'home') { ?>
 <!DOCTYPE html>
 <html lang="en-US">
