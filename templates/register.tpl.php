@@ -1,5 +1,5 @@
 <?php function drawRegister(?Session $session = null) { ?>
-<main class="login-main">
+<main class="login">
   <div class="card wide">
     <header>
       <span>join evangelion</span>
@@ -7,7 +7,7 @@
     </header>
     <div class="content">
       <?php if ($session): foreach ($session->getMessages() as $msg): ?>
-        <p class="form-message form-message--<?= htmlspecialchars($msg['type']) ?>">
+        <p class="message <?= htmlspecialchars($msg['type']) ?>">
           <?= htmlspecialchars($msg['text']) ?>
         </p>
       <?php endforeach; endif; ?>
@@ -15,7 +15,7 @@
         <div class="form">
           <label for="name">Full Name</label>
           <input
-            type="text"No classes scheduled today.
+            type="text"
             id="name"
             name="name"
             placeholder="Jonh Doe"
@@ -25,7 +25,7 @@
         </div>
         <div class="form">
           <label for="username">Username</label>
-          <input
+          <inputphp
             type="text"
             id="username"
             name="username"

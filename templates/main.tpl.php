@@ -11,20 +11,20 @@
   <body>
     <header>
       <nav class="nav">
-        <div class="nav__inner">
-          <a href="index.php" class="nav__logo">
-            <span class="nav__logo-text">EV<span>ANGELION</span></span>
+        <div>
+          <a href="index.php" class="logo">
+            <span class="logotype">EV<span>ANGELION</span></span>
           </a>
-          <ul class="nav__links">
-            <li><a href="index.php"   class="nav__link <?= $activePage === 'home'    ? 'nav__link--active' : '' ?>">Home</a></li>
-            <li><a href="index.php"   class="nav__link <?= $activePage === 'schedule' ? 'nav__link--active' : '' ?>">Schedule</a></li>
-            <li><a href="index.php"   class="nav__link <?= $activePage === 'trainers' ? 'nav__link--active' : '' ?>">Trainers</a></li>
-            <li><a href="index.php"   class="nav__link <?= $activePage === 'equipment' ? 'nav__link--active' : '' ?>">Equipment</a></li>
-            <li><a href="reviews.php" class="nav__link <?= $activePage === 'reviews' ? 'nav__link--active' : '' ?>">Reviews</a></li>
+          <ul>
+            <li><a href="index.php"   class="<?= $activePage === 'home'     ? 'active' : '' ?>">Home</a></li>
+            <li><a href="index.php"   class="<?= $activePage === 'schedule' ? 'active' : '' ?>">Schedule</a></li>
+            <li><a href="index.php"   class="<?= $activePage === 'trainers' ? 'active' : '' ?>">Trainers</a></li>
+            <li><a href="index.php"   class="<?= $activePage === 'equipment'? 'active' : '' ?>">Equipment</a></li>
+            <li><a href="reviews.php" class="<?= $activePage === 'reviews'  ? 'active' : '' ?>">Reviews</a></li>
           </ul>
-          <div class="nav__actions">
+          <div class="actions">
             <?php if ($session && $session->isLoggedIn()): ?>
-              <span class="nav__link">Hello, <?= htmlspecialchars($session->getName()) ?></span>
+              <span>Hello, <?= htmlspecialchars($session->getName()) ?></span>
               <a href="../actions/action_logout.php" class="btn ghost sm">Log Out</a>
             <?php else: ?>
               <a href="../pages/login.php" class="btn ghost sm">Log In</a>
@@ -42,21 +42,21 @@
   <main>
     <section class="hero">
       <div class="container">
-        <div class="hero__inner">
-          <div class="hero__content">
-            <h1 class="hero__heading">
+        <div class="inner">
+          <div class="content">
+            <h1>
               Train<br />
               <em>Harder.</em><br />
               Manage<br />
               <em>Smarter.</em>
             </h1>
-            <p class="hero__sub">
+            <p>
               EVANGELION brings together members and trainers in one platform.
             </p>
-            <div class="hero__cta">
+            <div>
               <a href="../pages/index.php" class="btn primary lg">Start Your Journey</a>
             </div>
-            <section class="hero__stats">
+            <section class="stats">
               <article class="stat">
                 <span><?= $memberCount ?>+</span>
                 <p>members</p>
@@ -71,7 +71,7 @@
               </article>
             </section>
           </div>
-          <div class="hero__visual">
+          <div class="visual">
             <div class="card" id="schedule">
               <header>Today's classes</header>
               <?php if (empty($classes)): ?>
@@ -98,51 +98,50 @@
         </div>
       </div>
     </section>
-    <section class="section section--alt">
+    <section class="section alt">
       <div class="container">
-        <div class="section-header">
+        <header>
           <div>
-            <span class="section-header__label">what we offer</span>
-            <h2 class="section-header__title">everything you need</h2>
+            <span>what we offer</span>
+            <h2>everything you need</h2>
           </div>
-        </div>
-        <div class="features-grid">
-          <article class="feature-item">
-            <h3 class="feature-item__title">class scheduling</h3>
-            <p class="feature-item__desc">Browse several classes. Enroll with one click.</p>
+        </header>
+        <div class="features">
+          <article>
+            <h3>class scheduling</h3>
+            <p>Browse several classes. Enroll with one click.</p>
           </article>
-          <article class="feature-item">
-            <h3 class="feature-item__title">Trainer profiles</h3>
-            <p class="feature-item__desc">Explore our expert trainers.</p>
+          <article>
+            <h3>Trainer profiles</h3>
+            <p>Explore our expert trainers.</p>
           </article>
-          <article class="feature-item">
-            <h3 class="feature-item__title">equipment status</h3>
-            <p class="feature-item__desc">Check real-time availability of every equipment.</p>
+          <article>
+            <h3>equipment status</h3>
+            <p>Check real-time availability of every equipment.</p>
           </article>
-          <article class="feature-item">
-            <h3 class="feature-item__title">Reviews & feedback</h3>
-            <p class="feature-item__desc">Leave ratings and reviews for classes you've attended. Your feedback helps everyone.</p>
+          <article>
+            <h3>Reviews & feedback</h3>
+            <p>Leave ratings and reviews for classes you've attended. Your feedback helps everyone.</p>
           </article>
-          <article class="feature-item">
-            <h3 class="feature-item__title">member menu</h3>
-            <p class="feature-item__desc">Update your photo, bio, and preferences anytime.</p>
+          <article>
+            <h3>member menu</h3>
+            <p>Update your photo, bio, and preferences anytime.</p>
           </article>
-          <article class="feature-item">
-            <h3 class="feature-item__title">membership plans</h3>
-            <p class="feature-item__desc">Choose the perfect plan for your fitness journey.</p>
+          <article>
+            <h3>membership plans</h3>
+            <p>Choose the perfect plan for your fitness journey.</p>
           </article>
         </div>
       </div>
     </section>
-    <section class="cta-section">
+    <section class="cta">
       <div class="container">
-        <div class="cta-section__inner">
+        <div class="inner">
           <div>
-            <h2 class="cta-section__heading">ready to<br />start?</h2>
-            <p class="cta-section__sub">Join hundreds of members training smarter.</p>
+            <h2>ready to<br />start?</h2>
+            <p>Join hundreds of members training smarter.</p>
           </div>
           <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
-
             <a href="register.php" class="btn lg ghost inverse">Create Account</a>
             <a href="login.php" class="btn lg inverse">Log In</a>
           </div>
@@ -154,39 +153,39 @@
 <?php function drawFooter() { ?>
     <footer class="footer">
     <div class="container">
-      <div class="footer__grid">
+      <div class="grid">
         <div>
-          <span class="nav__logo-text">EV<span>ANGELION</span></span>
-          <p class="footer__brand-desc">
+          <span class="logotype">EV<span>ANGELION</span></span>
+          <p>
             A gym management platform built by estudantes para estudantes ;)
           </p>
         </div>
         <nav>
-          <p class="footer__col-title">Platform</p>
-          <ul class="footer__links">
-            <li><a href="index.php" class="footer__link">Class Schedule</a></li>
-            <li><a href="index.php" class="footer__link">Trainers</a></li>
-            <li><a href="index.php" class="footer__link">Equipment</a></li>
+          <p>Platform</p>
+          <ul>
+            <li><a href="index.php">Class Schedule</a></li>
+            <li><a href="index.php">Trainers</a></li>
+            <li><a href="index.php">Equipment</a></li>
           </ul>
         </nav>
         <nav>
-          <p class="footer__col-title">Account</p>
-          <ul class="footer__links">
-            <li><a href="register.php" class="footer__link">Register</a></li>
-            <li><a href="login.php" class="footer__link">Log In</a></li>
-            <li><a href="index.php" class="footer__link">My Profile</a></li>
+          <p>Account</p>
+          <ul>
+            <li><a href="register.php">Register</a></li>
+            <li><a href="login.php">Log In</a></li>
+            <li><a href="index.php">My Profile</a></li>
           </ul>
         </nav>
         <nav>
-          <p class="footer__col-title">Info</p>
-          <ul class="footer__links">
-            <li><a href="index.php" class="footer__link">About EVANGELION</a></li>
-            <li><a href="index.php" class="footer__link">Contact Us</a></li>
+          <p>Info</p>
+          <ul>
+            <li><a href="index.php">About EVANGELION</a></li>
+            <li><a href="index.php">Contact Us</a></li>
           </ul>
         </nav>
       </div>
-      <div class="footer__bottom">
-        <p class="footer__copy"> 2026 EVANGELION Gym Management Platform. LTW Project.</p>
+      <div class="bottom">
+        <p> 2026 EVANGELION Gym Management Platform. LTW Project.</p>
       </div>
     </div>
   </footer>
