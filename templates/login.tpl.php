@@ -1,5 +1,5 @@
 <?php function drawLogin(?Session $session = null) { ?>
-<main class="login-main">
+<main class="login">
   <div class="card wide">
     <header>
       <span>welcome back</span>
@@ -7,7 +7,7 @@
     </header>
     <div class="content">
       <?php if ($session): foreach ($session->getMessages() as $msg): ?>
-        <p class="form-message form-message--<?= htmlspecialchars($msg['type']) ?>">
+        <p class="message <?= htmlspecialchars($msg['type']) ?>">
           <?= htmlspecialchars($msg['text']) ?>
         </p>
       <?php endforeach; endif; ?>

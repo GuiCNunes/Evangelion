@@ -15,12 +15,12 @@ function drawReviews(
 ) { ?>
 
 <main class="reviews">
-  <section class="reviews container">
+  <section class="container">
 
     <h1>What <em>our</em> athletes <em>say.</em></h1>
 
     <?php if (!empty($classTypes)): ?>
-    <div class="filter-bar">
+    <div class="filters">
       <a href="reviews.php"
          class="btn sm <?= $activeType === '' ? 'primary' : 'ghost' ?>">
         All
@@ -35,19 +35,19 @@ function drawReviews(
     <?php endif; ?>
 
     <?php if (empty($reviews)): ?>
-      <div class="reviews-empty">
+      <div class="empty">
         <p>No reviews yet<?= $activeType ? ' for ' . htmlspecialchars($activeType) : '' ?>.</p>
         <?php if (!$session || !$session->isLoggedIn()): ?>
           <a href="login.php" class="btn ghost sm">Log in to leave the first one</a>
         <?php endif; ?>
       </div>
     <?php else: ?>
-      <div class="reviews grid">
+      <div class="grid">
         <?php foreach ($reviews as $review): ?>
-          <article class="review-card">
+          <article>
             <?= renderStars($review->rating) ?>
 
-            <div class="review-content">
+            <div class="content">
               <?php if ($review->comment): ?>
                 "<?= htmlspecialchars($review->comment) ?>"
               <?php else: ?>
@@ -55,9 +55,9 @@ function drawReviews(
               <?php endif; ?>
             </div>
 
-            <div class="review-meta">
-              <div class="review-author">
-                <span class="review-name"><?= htmlspecialchars($review->memberName ?? 'Anonymous') ?></span>
+            <div class="meta">
+              <div class="author">
+                <span><?= htmlspecialchars($review->memberName ?? 'Anonymous') ?></span>
               </div>
               <?php if ($review->className): ?>
                 <span class="badge accent"><?= htmlspecialchars($review->className) ?></span>
@@ -68,7 +68,7 @@ function drawReviews(
       </div>
     <?php endif; ?>
 
-    <div class="reviews-submit">
+    <div class="submit">
       <?php if (!$session || !$session->isLoggedIn()): ?>
 
         <div class="card wide">
@@ -107,7 +107,7 @@ function drawReviews(
           </header>
           <div class="content">
             <?php foreach ($session->getMessages() as $msg): ?>
-              <p class="form-message form-message--<?= htmlspecialchars($msg['type']) ?>">
+              <p class="message <?= htmlspecialchars($msg['type']) ?>">
                 <?= htmlspecialchars($msg['text']) ?>
               </p>
             <?php endforeach; ?>

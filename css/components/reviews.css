@@ -3,12 +3,12 @@
   background-color: var(--color-bg-alt);
 }
 
-.reviews.container {
+.reviews > section {
   padding-top: var(--nav-height);
   padding-bottom: var(--space-20);
 }
 
-.reviews.container > h1 {
+.reviews > section > h1 {
   font-family: var(--font-display);
   font-size: clamp(3.5rem, 8vw, 7rem);
   font-weight: var(--fw-black);
@@ -20,19 +20,19 @@
   margin-bottom: var(--space-8);
 }
 
-.reviews.container > h1 > em {
+.reviews > section > h1 > em {
   font-style: italic;
   color: var(--color-accent);
 }
 
-.filter-bar {
+.reviews .filters {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-bottom: var(--space-10);
 }
 
-.reviews.grid {
+.reviews .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1px;
@@ -43,7 +43,7 @@
   margin-bottom: var(--space-12);
 }
 
-.review-card {
+.reviews article {
   background-color: var(--color-bg-card);
   padding: var(--space-6) var(--space-8);
   display: flex;
@@ -52,7 +52,7 @@
   transition: background-color var(--transition-fast);
 }
 
-.review-card:hover {
+.reviews article:hover {
   background-color: var(--color-bg-elevated);
 }
 
@@ -66,14 +66,14 @@
 .stars.sm { font-size: var(--fs-xs); }
 .stars.lg { font-size: var(--fs-xl); }
 
-.review-content {
+.reviews article .content {
   font-size: var(--fs-base);
   line-height: var(--lh-relaxed);
   color: var(--color-text-primary);
   flex-grow: 1;
 }
 
-.review-meta {
+.reviews article .meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -82,13 +82,13 @@
   border-top: 1px solid var(--color-border);
 }
 
-.review-author {
+.reviews .author {
   display: flex;
   align-items: center;
   gap: var(--space-3);
 }
 
-.review-pfp {
+.reviews .author > img {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: var(--radius-full);
@@ -96,7 +96,7 @@
   border: 1px solid var(--color-border);
 }
 
-.review-name {
+.reviews .author > span {
   font-family: var(--font-display);
   font-size: var(--fs-md);
   font-weight: var(--fw-bold);
@@ -104,7 +104,7 @@
   color: var(--color-text-primary);
 }
 
-.reviews-empty {
+.reviews .empty {
   padding: var(--space-16);
   text-align: center;
   background-color: var(--color-bg-card);
@@ -114,17 +114,17 @@
   margin-bottom: var(--space-12);
 }
 
-.reviews-empty p {
+.reviews .empty > p {
   font-size: var(--fs-md);
   margin-bottom: var(--space-4);
 }
 
-.reviews-submit {
+.reviews .submit {
   max-width: 580px;
 }
 
 @media (max-width: 640px) {
-  .reviews.grid {
+  .reviews .grid {
     grid-template-columns: 1fr;
   }
 }
