@@ -32,7 +32,7 @@
         INSERT INTO Review (MemberId, ClassId, Rating, Comment) VALUES (?, ?, ?, ?)
       ');
       try {
-        $stmt->execute([$memberId, $classId, $rating, $comment]);
+        $stmt->execute(array($memberId, $classId, $rating, $comment));
         return true;
       } catch (PDOException $e) {
         return false;
@@ -51,14 +51,14 @@
         $sql .= ' WHERE fc.Type = ?';
         $sql .= ' ORDER BY r.CreatedAt DESC';
         $stmt = $db->prepare($sql);
-        $stmt->execute([$classType]);
+        $stmt->execute(array($classType));
       } else {
         $sql .= ' ORDER BY r.CreatedAt DESC';
         $stmt = $db->prepare($sql);
         $stmt->execute();
       }
 
-      $reviews = [];
+      $reviews = array();
       while ($row = $stmt->fetch())
         $reviews[] = new Review(
           $row['ReviewId'], $row['MemberId'], $row['ClassId'],
@@ -88,9 +88,9 @@
         WHERE r.ClassId = ?
         ORDER BY r.CreatedAt DESC
       ');
-      $stmt->execute([$classId]);
+      $stmt->execute(array($classId));
 
-      $reviews = [];
+      $reviews = array();
       while ($row = $stmt->fetch())
         $reviews[] = new Review(
           $row['ReviewId'], $row['MemberId'], $row['ClassId'],
@@ -101,14 +101,14 @@
 
     static function getAverageRating(PDO $db, int $classId) : ?float {
       $stmt = $db->prepare('SELECT AVG(Rating) AS Avg FROM Review WHERE ClassId = ?');
-      $stmt->execute([$classId]);
+      $stmt->execute(array($classId));
       $row = $stmt->fetch();
       return $row['Avg'] !== null ? round((float) $row['Avg'], 1) : null;
     }
 
     static function hasReviewed(PDO $db, int $memberId, int $classId) : bool {
       $stmt = $db->prepare('SELECT 1 FROM Review WHERE MemberId = ? AND ClassId = ?');
-      $stmt->execute([$memberId, $classId]);
+      $stmt->execute(array($memberId, $classId));
       return (bool) $stmt->fetch();
     }
   }

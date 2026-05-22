@@ -29,7 +29,7 @@
         INSERT INTO Enrollment (MemberId, ClassId) VALUES (?, ?)
       ');
       try {
-        $stmt->execute([$memberId, $classId]);
+        $stmt->execute(array($memberId, $classId));
         return true;
       } catch (PDOException $e) {
         return false;
@@ -38,12 +38,12 @@
 
     static function cancel(PDO $db, int $memberId, int $classId) : void {
       $stmt = $db->prepare('DELETE FROM Enrollment WHERE MemberId = ? AND ClassId = ?');
-      $stmt->execute([$memberId, $classId]);
+      $stmt->execute(array($memberId, $classId));
     }
 
     static function isEnrolled(PDO $db, int $memberId, int $classId) : bool {
       $stmt = $db->prepare('SELECT 1 FROM Enrollment WHERE MemberId = ? AND ClassId = ?');
-      $stmt->execute([$memberId, $classId]);
+      $stmt->execute(array($memberId, $classId));
       return (bool) $stmt->fetch();
     }
 
@@ -56,9 +56,9 @@
         WHERE e.MemberId = ?
         ORDER BY fc.DayOfWeek, fc.StartTime
       ');
-      $stmt->execute([$memberId]);
+      $stmt->execute(array($memberId));
 
-      $enrollments = [];
+      $enrollments = array();
       while ($row = $stmt->fetch())
         $enrollments[] = new Enrollment(
           $row['EnrollmentId'], $row['MemberId'], $row['ClassId'], $row['EnrolledAt'],
@@ -75,7 +75,7 @@
         WHERE e.ClassId = ?
         ORDER BY e.EnrolledAt
       ');
-      $stmt->execute([$classId]);
+      $stmt->execute(array($classId));
       return $stmt->fetchAll();
     }
   }

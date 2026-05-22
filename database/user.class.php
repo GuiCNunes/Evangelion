@@ -34,13 +34,13 @@
         UPDATE User SET Name = ?, Username = ?, Photo = ?, Bio = ?, Specialization = ?, Certifications = ?
         WHERE UserId = ?
       ');
-      $stmt->execute([$this->name, $this->username, $this->photo, $this->bio,
-                      $this->specialization, $this->certifications, $this->id]);
+      $stmt->execute(array($this->name, $this->username, $this->photo, $this->bio,
+                      $this->specialization, $this->certifications, $this->id));
     }
 
     public function updatePassword(PDO $db, string $newPassword) : void {
       $stmt = $db->prepare('UPDATE User SET Password = ? WHERE UserId = ?');
-      $stmt->execute([password_hash($newPassword, PASSWORD_DEFAULT), $this->id]);
+      $stmt->execute(array(password_hash($newPassword, PASSWORD_DEFAULT), $this->id));
     }
 
     static function getUserWithPassword(PDO $db, string $email, string $password) : ?User {
@@ -48,7 +48,7 @@
         SELECT UserId, Username, Email, Name, Role, Photo, Bio, Specialization, Certifications, Password
         FROM User WHERE lower(Email) = ?
       ');
-      $stmt->execute([strtolower($email)]);
+      $stmt->execute(array(strtolower($email)));
       $row = $stmt->fetch();
 
       if ($row && password_verify($password, $row['Password']))
@@ -61,7 +61,7 @@
         SELECT UserId, Username, Email, Name, Role, Photo, Bio, Specialization, Certifications
         FROM User WHERE UserId = ?
       ');
-      $stmt->execute([$id]);
+      $stmt->execute(array($id));
       $row = $stmt->fetch();
       return $row ? self::fromRow($row) : null;
     }
@@ -72,7 +72,7 @@
         FROM User WHERE Role = \'trainer\'
       ');
       $stmt->execute();
-      $trainers = [];
+      $trainers = array();
       while ($row = $stmt->fetch())
         $trainers[] = self::fromRow($row);
       return $trainers;
@@ -84,7 +84,7 @@
         VALUES (?, ?, ?, ?, \'member\')
       ');
       try {
-        $stmt->execute([$username, $email, password_hash($password, PASSWORD_DEFAULT), $name]);
+        $stmt->execute(array($username, $email, password_hash($password, PASSWORD_DEFAULT), $name));
         return true;
       } catch (PDOException $e) {
         return false;
@@ -93,13 +93,13 @@
 
     static function emailExists(PDO $db, string $email) : bool {
       $stmt = $db->prepare('SELECT 1 FROM User WHERE lower(Email) = ?');
-      $stmt->execute([strtolower($email)]);
+      $stmt->execute(array(strtolower($email)));
       return (bool) $stmt->fetch();
     }
 
     static function usernameExists(PDO $db, string $username) : bool {
       $stmt = $db->prepare('SELECT 1 FROM User WHERE lower(Username) = ?');
-      $stmt->execute([strtolower($username)]);
+      $stmt->execute(array(strtolower($username)));
       return (bool) $stmt->fetch();
     }
 

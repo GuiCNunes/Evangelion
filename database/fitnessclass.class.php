@@ -33,8 +33,8 @@
     public function hasSpace() : bool { return $this->enrolled < $this->capacity; }
 
     static function getClasses(PDO $db, ?string $type = null, ?int $trainerId = null, ?string $day = null) : array {
-      $where = [];
-      $params = [];
+      $where = array();
+      $params = array();
 
       if ($type !== null)      { $where[] = 'fc.Type = ?';        $params[] = $type;      }
       if ($trainerId !== null) { $where[] = 'fc.TrainerId = ?';   $params[] = $trainerId; }
@@ -54,7 +54,7 @@
       $stmt = $db->prepare($sql);
       $stmt->execute($params);
 
-      $classes = [];
+      $classes = array();
       while ($row = $stmt->fetch())
         $classes[] = self::fromRow($row);
       return $classes;
@@ -71,7 +71,7 @@
         WHERE fc.ClassId = ?
         GROUP BY fc.ClassId
       ');
-      $stmt->execute([$id]);
+      $stmt->execute(array($id));
       $row = $stmt->fetch();
       return $row ? self::fromRow($row) : null;
     }
@@ -82,7 +82,7 @@
         INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
       ');
-      $stmt->execute([$name, $type, $trainerId, $capacity, $dayOfWeek, $startTime, $endTime, $description]);
+      $stmt->execute(array($name, $type, $trainerId, $capacity, $dayOfWeek, $startTime, $endTime, $description));
     }
 
     public function update(PDO $db) : void {
@@ -91,13 +91,13 @@
                DayOfWeek = ?, StartTime = ?, EndTime = ?, Description = ?
         WHERE ClassId = ?
       ');
-      $stmt->execute([$this->name, $this->type, $this->trainerId, $this->capacity,
-                      $this->dayOfWeek, $this->startTime, $this->endTime, $this->description, $this->id]);
+      $stmt->execute(array($this->name, $this->type, $this->trainerId, $this->capacity,
+                      $this->dayOfWeek, $this->startTime, $this->endTime, $this->description, $this->id));
     }
 
     static function delete(PDO $db, int $id) : void {
       $stmt = $db->prepare('DELETE FROM FitnessClass WHERE ClassId = ?');
-      $stmt->execute([$id]);
+      $stmt->execute(array($id));
     }
 
     private static function fromRow(array $row) : FitnessClass {
