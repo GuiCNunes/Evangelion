@@ -15,22 +15,19 @@
 
   if ($password !== $confirm) {
     $session->addMessage('error', 'Passwords do not match.');
-    header('Location: ' . $_SERVER['HTTP_REFERER']);
-    exit;
+    die(header('Location: ' . $_SERVER['HTTP_REFERER']));
   }
 
   $db = getDatabaseConnection();
 
   if (User::emailExists($db, $email)) {
     $session->addMessage('error', 'That email is already registered.');
-    header('Location: ' . $_SERVER['HTTP_REFERER']);
-    exit;
+    die(header('Location: ' . $_SERVER['HTTP_REFERER']));
   }
 
   if (User::usernameExists($db, $username)) {
     $session->addMessage('error', 'That username is already taken.');
-    header('Location: ' . $_SERVER['HTTP_REFERER']);
-    exit;
+    die(header('Location: ' . $_SERVER['HTTP_REFERER']));
   }
 
   if (User::register($db, $username, $email, $name, $password)) {

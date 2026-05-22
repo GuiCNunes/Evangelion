@@ -6,8 +6,7 @@
 
   if (!$session->isLoggedIn()) {
     $session->addMessage('error', 'You must be logged in to leave a review.');
-    header('Location: ../pages/login.php');
-    exit;
+    die(header('Location: ../pages/login.php'));
   }
 
   require_once(__DIR__ . '/../database/connection.db.php');
@@ -22,20 +21,17 @@
 
   if ($classId <= 0 || $rating < 1 || $rating > 5) {
     $session->addMessage('error', 'Invalid submission. Please fill in all required fields.');
-    header('Location: ' . $_SERVER['HTTP_REFERER']);
-    exit;
+    die(header('Location: ' . $_SERVER['HTTP_REFERER']));
   }
 
   if (!Enrollment::isEnrolled($db, $memberId, $classId)) {
     $session->addMessage('error', 'You can only review classes you are enrolled in.');
-    header('Location: ' . $_SERVER['HTTP_REFERER']);
-    exit;
+    die(header('Location: ' . $_SERVER['HTTP_REFERER']));
   }
 
   if (Review::hasReviewed($db, $memberId, $classId)) {
     $session->addMessage('error', 'You have already reviewed this class.');
-    header('Location: ' . $_SERVER['HTTP_REFERER']);
-    exit;
+    die(header('Location: ' . $_SERVER['HTTP_REFERER']));
   }
 
   if (Review::submit($db, $memberId, $classId, $rating, $comment !== '' ? $comment : null)) {
