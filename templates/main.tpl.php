@@ -1,3 +1,9 @@
+<?php
+  declare(strict_types = 1);
+
+  require_once(__DIR__ . '/../utils/session.php');
+?>
+
 <?php function drawHeader(?Session $session = null, string $activePage = 'home') { ?>
 <!DOCTYPE html>
 <html lang="en-US">
@@ -27,8 +33,8 @@
               <span>Hello, <?= htmlspecialchars($session->getName()) ?></span>
               <a href="../actions/action_logout.php" class="btn ghost sm">Log Out</a>
             <?php else: ?>
-              <a href="../pages/login.php" class="btn ghost sm">Log In</a>
-              <a href="../pages/register.php" class="btn primary sm">Join Now</a>
+              <a href="login.php" class="btn ghost sm">Log In</a>
+              <a href="register.php" class="btn primary sm">Join Now</a>
             <?php endif; ?>
           </div>
         </div>
@@ -54,7 +60,7 @@
               EVANGELION brings together members and trainers in one platform.
             </p>
             <div>
-              <a href="../pages/index.php" class="btn primary lg">Start Your Journey</a>
+              <a href="index.php" class="btn primary lg">Start Your Journey</a>
             </div>
             <section class="stats">
               <article class="stat">

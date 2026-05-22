@@ -9,13 +9,16 @@
   require_once(__DIR__ . '/../database/enrollment.class.php');
   require_once(__DIR__ . '/../database/fitnessclass.class.php');
 
+  require_once(__DIR__ . '/../templates/main.tpl.php');
+  require_once(__DIR__ . '/../templates/reviews.tpl.php');
+
   $db = getDatabaseConnection();
 
   $activeType = isset($_GET['type']) ? trim($_GET['type']) : '';
   $reviews    = Review::getAllReviews($db, $activeType !== '' ? $activeType : null);
   $classTypes = Review::getDistinctClassTypes($db);
 
-  $enrolledClasses = [];
+  $enrolledClasses = array();
   if ($session->isLoggedIn()) {
     $enrollments = Enrollment::getMemberEnrollments($db, $session->getId());
     foreach ($enrollments as $e) {
@@ -25,9 +28,6 @@
       }
     }
   }
-
-  require_once(__DIR__ . '/../templates/main.tpl.php');
-  require_once(__DIR__ . '/../templates/reviews.tpl.php');
 
   drawHeader($session, 'reviews');
   drawReviews($reviews, $classTypes, $activeType, $session, $enrolledClasses);

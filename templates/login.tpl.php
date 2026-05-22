@@ -1,3 +1,9 @@
+<?php
+  declare(strict_types = 1);
+
+  require_once(__DIR__ . '/../utils/session.php');
+?>
+
 <?php function drawLogin(?Session $session = null) { ?>
 <main class="login">
   <div class="card wide">

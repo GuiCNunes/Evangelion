@@ -11,6 +11,7 @@
 
   require_once(__DIR__ . '/../templates/main.tpl.php');
   require_once(__DIR__ . '/../templates/login.tpl.php');
+
   drawHeader($session);
   drawLogin($session);
   drawFooter();
