@@ -31,7 +31,7 @@
         </div>
         <div class="form">
           <label for="username">Username</label>
-          <inputphp
+          <input
             type="text"
             id="username"
             name="username"

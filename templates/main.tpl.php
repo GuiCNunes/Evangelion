@@ -23,7 +23,7 @@
           </a>
           <ul>
             <li><a href="index.php"   class="<?= $activePage === 'home'     ? 'active' : '' ?>">Home</a></li>
-            <li><a href="index.php"   class="<?= $activePage === 'schedule' ? 'active' : '' ?>">Schedule</a></li>
+            <li><a href="schedule.php" class="<?= $activePage === 'schedule' ? 'active' : '' ?>">Schedule</a></li>
             <li><a href="index.php"   class="<?= $activePage === 'trainers' ? 'active' : '' ?>">Trainers</a></li>
             <li><a href="index.php"   class="<?= $activePage === 'equipment'? 'active' : '' ?>">Equipment</a></li>
             <li><a href="reviews.php" class="<?= $activePage === 'reviews'  ? 'active' : '' ?>">Reviews</a></li>
@@ -169,7 +169,7 @@
         <nav>
           <p>Platform</p>
           <ul>
-            <li><a href="index.php">Class Schedule</a></li>
+            <li><a href="schedule.php">Class Schedule</a></li>
             <li><a href="index.php">Trainers</a></li>
             <li><a href="index.php">Equipment</a></li>
           </ul>
