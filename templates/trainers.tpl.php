@@ -35,9 +35,9 @@ function drawTrainers(array $trainers, array $specializations, string $activeSpe
             <?php if ($trainer->photo): ?>
               <img src="<?= htmlspecialchars($trainer->photo) ?>"
                    alt="<?= htmlspecialchars($trainer->name) ?>"
-                   class="trainer-photo" />
+                   class="photo lg" />
             <?php else: ?>
-              <div class="trainer-photo placeholder">
+              <div class="photo lg placeholder">
                 <?= htmlspecialchars(substr($trainer->name, 0, 1)) ?>
               </div>
             <?php endif; ?>
