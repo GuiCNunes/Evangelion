@@ -4,10 +4,12 @@
 @import "css/components/components.css";
 @import "css/components/buttons.css";
 @import "css/components/badges.css";
+@import "css/components/photo.css";
 @import "css/components/cards/schedule.css";
 @import "css/components/cards/cards.css";
 @import "css/components/login.css";
 @import "css/components/reviews.css";
+@import "css/components/trainers.css";
 @import "css/components/schedule.css";
 @import "css/components/forms.css";
 @import "css/components/statBlock.css";
