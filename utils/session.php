@@ -49,6 +49,19 @@
       return $this->getRole() === 'trainer';
     }
 
+    public function generateCsrf() : string {
+      if (!isset($_SESSION['csrf']))
+        $_SESSION['csrf'] = bin2hex(openssl_random_pseudo_bytes(32));
+      return $_SESSION['csrf'];
+    }
+
+    public function validateCsrf(string $token) {
+      if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== $token) {
+        $this->addMessage('error', 'Invalid request. Please try again.');
+        die(header('Location: ../pages/index.php'));
+      }
+    }
+
     public function addMessage(string $type, string $text) {
       $_SESSION['messages'][] = array('type' => $type, 'text' => $text);
     }
