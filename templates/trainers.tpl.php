@@ -8,7 +8,7 @@ function drawTrainers(array $trainers, array $specializations, string $activeSpe
 <main class="trainers">
   <section class="container">
 
-    <h1>Our<br /><em>Trainers.</em></h1>
+    <h1 class="display">Our<br /><em>Trainers.</em></h1>
 
     <div class="filters">
       <a href="trainers.php"
