@@ -30,7 +30,7 @@
             <li><a href="index.php"   class="<?= $activePage === 'home'     ? 'active' : '' ?>">Home</a></li>
             <li><a href="schedule.php" class="<?= $activePage === 'schedule' ? 'active' : '' ?>">Schedule</a></li>
             <li><a href="trainers.php" class="<?= $activePage === 'trainers' ? 'active' : '' ?>">Trainers</a></li>
-            <li><a href="index.php"   class="<?= $activePage === 'equipment'? 'active' : '' ?>">Equipment</a></li>
+            <li><a href="equipment.php" class="<?= $activePage === 'equipment' ? 'active' : '' ?>">Equipment</a></li>
             <li><a href="reviews.php" class="<?= $activePage === 'reviews'  ? 'active' : '' ?>">Reviews</a></li>
           </ul>
           <div class="actions">
