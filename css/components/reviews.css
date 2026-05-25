@@ -13,13 +13,6 @@
   margin-bottom: var(--space-8);
 }
 
-.reviews .filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-10);
-}
-
 .reviews .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
