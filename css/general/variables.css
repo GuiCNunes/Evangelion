@@ -1,5 +1,31 @@
 
 
+html[theme="dark"] {
+  --color-bg:          #1a1815;
+  --color-bg-alt:      #201d1a;
+  --color-bg-card:     #242019;
+  --color-bg-elevated: #2a2620;
+
+  --color-accent:      #c9a876;
+  --color-accent-dim:  #b8936a;
+  --color-accent-glow: rgba(201, 168, 118, 0.18);
+
+  --color-red:         #d9857a;
+  --color-red-dim:     #c47268;
+
+  --color-text-primary:   #f0ece8;
+  --color-text-secondary: #9e9890;
+  --color-text-muted:     #6b6560;
+  --color-text-inverse:   #1a1815;
+
+  --color-border:        #353028;
+  --color-border-bright: #453e35;
+
+  --shadow-sm:     0 1px 6px  rgba(201, 168, 118, 0.1);
+  --shadow-md:     0 4px 20px rgba(201, 168, 118, 0.15);
+  --shadow-lg:     0 10px 40px rgba(201, 168, 118, 0.2);
+}
+
 @layer base {
   :root {
     /* cores */

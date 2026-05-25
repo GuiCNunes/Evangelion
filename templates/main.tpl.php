@@ -13,6 +13,11 @@
     <meta name="description" content="EVANGELION" />
     <title>EVANGELION | Gym Management Platform</title>
     <link rel="stylesheet" href="../style.css"/>
+    <script>
+      if (localStorage.getItem('theme') === 'dark')
+        document.documentElement.setAttribute('theme', 'dark')
+    </script>
+    <script src="../js/theme.js" defer></script>
   </head>
   <body>
     <header>
@@ -36,6 +41,7 @@
               <a href="login.php" class="btn ghost sm">Log In</a>
               <a href="register.php" class="btn primary sm">Join Now</a>
             <?php endif; ?>
+            <button id="themeToggle" class="btn ghost sm">Light</button>
           </div>
         </div>
       </nav>
