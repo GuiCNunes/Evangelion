@@ -23,7 +23,7 @@ function drawReviews(
 <main class="reviews">
   <section class="container">
 
-    <h1>What <em>our</em> athletes <em>say.</em></h1>
+    <h1 class="display">What <em>our</em></br> athletes <em>say.</em></h1>
 
     <?php if (!empty($classTypes)): ?>
     <div class="filters">

@@ -6,7 +6,7 @@
 
 <?php function drawProfile(User $user, ?Session $session = null) { ?>
 <main class="profile">
-
+  <h1 class="display">your<br /><em>profile.</em></h1>
   <div class="card wide">
     <header>
       <span>your account</span>

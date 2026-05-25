@@ -15,7 +15,7 @@ function drawSchedule(array $classes, array $enrolledIds, string $activeDay, ?Se
 <main class="schedule">
   <div class="container">
 
-    <h1>Class<br /><em>Schedule.</em></h1>
+    <h1 class="display">Class<br /><em>Schedule.</em></h1>
 
     <?php if ($session): foreach ($session->getMessages() as $msg): ?>
       <p class="message <?= htmlspecialchars($msg['type']) ?>">
