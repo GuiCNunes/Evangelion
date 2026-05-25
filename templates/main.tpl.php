@@ -30,7 +30,7 @@
           </ul>
           <div class="actions">
             <?php if ($session && $session->isLoggedIn()): ?>
-              <span>Hello, <?= htmlspecialchars($session->getName()) ?></span>
+              <a href="profile.php">Hello, <?= htmlspecialchars($session->getName()) ?></a>
               <a href="../actions/action_logout.php" class="btn ghost sm">Log Out</a>
             <?php else: ?>
               <a href="login.php" class="btn ghost sm">Log In</a>
@@ -179,7 +179,7 @@
           <ul>
             <li><a href="register.php">Register</a></li>
             <li><a href="login.php">Log In</a></li>
-            <li><a href="index.php">My Profile</a></li>
+            <li><a href="profile.php">My Profile</a></li>
           </ul>
         </nav>
         <nav>
