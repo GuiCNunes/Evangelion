@@ -75,6 +75,7 @@ function drawSchedule(array $classes, array $enrolledIds, string $activeDay, ?Se
                   <a href="login.php" class="btn ghost sm">Log in</a>
                 <?php elseif ($enrolled): ?>
                   <form method="post" action="../actions/action_cancel.php">
+                    <input type="hidden" name="csrf" value="<?=$session->generateCsrf()?>">
                     <input type="hidden" name="class_id" value="<?= $class->id ?>" />
                     <button type="submit" class="btn ghost sm">Cancel</button>
                   </form>
@@ -82,6 +83,7 @@ function drawSchedule(array $classes, array $enrolledIds, string $activeDay, ?Se
                   <span class="badge muted">Full</span>
                 <?php else: ?>
                   <form method="post" action="../actions/action_enroll.php">
+                    <input type="hidden" name="csrf" value="<?=$session->generateCsrf()?>">
                     <input type="hidden" name="class_id" value="<?= $class->id ?>" />
                     <button type="submit" class="btn primary sm">Enroll</button>
                   </form>

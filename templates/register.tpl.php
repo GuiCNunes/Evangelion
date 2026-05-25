@@ -18,6 +18,7 @@
         </p>
       <?php endforeach; endif; ?>
       <form method="post" action="../actions/action_register.php">
+        <input type="hidden" name="csrf" value="<?=$session->generateCsrf()?>">
         <div class="form">
           <label for="name">Full Name</label>
           <input
