@@ -7,6 +7,8 @@
   require_once(__DIR__ . '/../database/connection.db.php');
   require_once(__DIR__ . '/../database/user.class.php');
 
+  $session->validateCsrf($_POST['csrf'] ?? '');
+
   $name     = trim($_POST['name']);
   $username = trim($_POST['username']);
   $email    = trim($_POST['email']);

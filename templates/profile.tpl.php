@@ -21,6 +21,7 @@
       <?php endforeach; endif; ?>
 
       <form method="post" action="../actions/action_profile.php" enctype="multipart/form-data">
+        <input type="hidden" name="csrf" value="<?=$session->generateCsrf()?>">
 
         <div class="form">
           <label>Profile Photo</label>
@@ -74,6 +75,7 @@
     </header>
     <div class="content">
       <form method="post" action="../actions/action_password.php">
+        <input type="hidden" name="csrf" value="<?=$session->generateCsrf()?>">
 
         <div class="form">
           <label for="current_password">Current Password</label>

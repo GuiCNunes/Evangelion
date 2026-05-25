@@ -7,6 +7,8 @@
   if (!$session->isLoggedIn())
     die(header('Location: ../pages/login.php'));
 
+  $session->validateCsrf($_POST['csrf'] ?? '');
+
   require_once(__DIR__ . '/../database/connection.db.php');
   require_once(__DIR__ . '/../database/user.class.php');
 

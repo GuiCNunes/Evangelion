@@ -118,6 +118,7 @@ function drawReviews(
               </p>
             <?php endforeach; ?>
             <form method="post" action="../actions/action_review.php">
+              <input type="hidden" name="csrf" value="<?=$session->generateCsrf()?>">
               <div class="form">
                 <label for="class_id">Class</label>
                 <select id="class_id" name="class_id" required>
