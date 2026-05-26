@@ -32,6 +32,9 @@
             <li><a href="trainers.php" class="<?= $activePage === 'trainers' ? 'active' : '' ?>">Trainers</a></li>
             <li><a href="equipment.php" class="<?= $activePage === 'equipment' ? 'active' : '' ?>">Equipment</a></li>
             <li><a href="reviews.php" class="<?= $activePage === 'reviews'  ? 'active' : '' ?>">Reviews</a></li>
+            <?php if ($session && $session->isAdmin()): ?>
+              <li><a href="admin.php" class="<?= $activePage === 'admin' ? 'active' : '' ?>">Admin</a></li>
+            <?php endif; ?>
           </ul>
           <div class="actions">
             <?php if ($session && $session->isLoggedIn()): ?>
