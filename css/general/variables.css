@@ -1,5 +1,3 @@
-
-
 html[theme="dark"] {
   --color-bg:          #1a1815;
   --color-bg-alt:      #201d1a;
@@ -28,13 +26,12 @@ html[theme="dark"] {
 
 @layer base {
   :root {
-    /* cores */
     --color-bg:           #f5f1ed;
     --color-bg-alt:       #ede8e3;
     --color-bg-card:      #fefcf9;
     --color-bg-elevated:  #faf8f5;
 
-    --color-accent:       #c9a876;      
+    --color-accent:       #c9a876;
     --color-accent-dim:   #d4b896;
     --color-accent-glow:  rgba(201, 168, 118, 0.12);
 
@@ -54,7 +51,6 @@ html[theme="dark"] {
     --color-green:  #3a7d50;
     --color-dark-green: #2e5c3a;
 
-    /* fontes */
     --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
     --font-body:    'DM Sans', 'Helvetica Neue', sans-serif;
     --font-mono:    'JetBrains Mono', 'Courier New', monospace;
@@ -67,16 +63,16 @@ html[theme="dark"] {
     --fw-extrabold: 800;
     --fw-black:     900;
 
-    --fs-xs:   0.6875rem;   
-    --fs-sm:   0.8125rem;   
-    --fs-base: 0.9375rem;   
-    --fs-md:   1.0625rem;   
-    --fs-lg:   1.25rem;     
-    --fs-xl:   1.5rem;      
-    --fs-2xl:  2rem;        
-    --fs-3xl:  2.75rem;     
-    --fs-4xl:  3.75rem;     
-    --fs-5xl:  5.5rem;      
+    --fs-xs:   0.6875rem;
+    --fs-sm:   0.8125rem;
+    --fs-base: 0.9375rem;
+    --fs-md:   1.0625rem;
+    --fs-lg:   1.25rem;
+    --fs-xl:   1.5rem;
+    --fs-2xl:  2rem;
+    --fs-3xl:  2.75rem;
+    --fs-4xl:  3.75rem;
+    --fs-5xl:  5.5rem;
 
     --lh-tight:  1.1;
     --lh-snug:   1.25;
@@ -88,7 +84,6 @@ html[theme="dark"] {
     --ls-wide:    0.06em;
     --ls-widest:  0.12em;
 
-    /* espaçamento  */
     --space-1:  0.25rem;
     --space-2:  0.5rem;
     --space-3:  0.75rem;
@@ -103,12 +98,10 @@ html[theme="dark"] {
     --space-24: 6rem;
     --space-32: 8rem;
 
-    /* layout */
     --max-width:        1280px;
     --content-padding:  clamp(1rem, 5vw, 2.5rem);
     --nav-height:       4.5rem;
 
-    /* borders */
     --radius-sm:   0.25rem;
     --radius-md:   0.5rem;
     --radius-lg:   1rem;
@@ -116,19 +109,17 @@ html[theme="dark"] {
 
     --border-width: 1px;
 
-    /* sombras */
     --shadow-sm:     0 1px 3px rgba(0,0,0,0.08);
     --shadow-md:     0 4px 16px rgba(0,0,0,0.1);
     --shadow-lg:     0 10px 40px rgba(0,0,0,0.15);
     --shadow-accent: 0 0 30px var(--color-accent-glow);
 
-    /* transições  */
     --transition-fast:   150ms ease;
     --transition-normal: 250ms ease;
     --transition-slow:   400ms ease;
 
-    /* Z-index scale  */
     --z-below:   -1;
     --z-base:     0;
-    --z-nav:      300;  }
+    --z-nav:      300;
+  }
 }

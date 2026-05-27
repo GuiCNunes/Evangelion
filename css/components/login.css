@@ -20,12 +20,5 @@
 }
 
 main.login {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  background-color: var(--color-bg);
-  padding-top: var(--nav-height);
-  padding-block: var(--space-20);
 }
