@@ -12,7 +12,7 @@ function drawSchedule(array $classes, array $enrolledIds, string $activeDay, ?Se
     $byDay[$class->dayOfWeek][] = $class;
   $today = date('l');
 ?>
-<main class="schedule">
+<main class="schedule page">
   <div class="container">
 
     <h1 class="display">Class<br /><em>Schedule.</em></h1>

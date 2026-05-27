@@ -5,7 +5,7 @@
 ?>
 
 <?php function drawLogin(?Session $session = null) { ?>
-<main class="login">
+<main class="login page centered">
   <div class="card wide">
     <header>
       <span>welcome back</span>
@@ -44,7 +44,7 @@
             <a href="#">Forgot password?</a>
           </div>
         </div>
-        <button type="submit" class="btn primary login">Log In</button>
+        <button type="submit" class="btn primary full">Log In</button>
       </form>
     </div>
     <footer>

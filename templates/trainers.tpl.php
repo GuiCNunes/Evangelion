@@ -5,7 +5,7 @@
 <?php
 function drawTrainers(array $trainers, array $specializations, string $activeSpec, array $classCounts) {
 ?>
-<main class="trainers">
+<main class="trainers page alt">
   <section class="container">
 
     <h1 class="display">Our<br /><em>Trainers.</em></h1>

@@ -20,7 +20,7 @@ function drawReviews(
     array $enrolledClasses = array()
 ) { ?>
 
-<main class="reviews">
+<main class="reviews page alt">
   <section class="container">
 
     <h1 class="display">What <em>our</em></br> athletes <em>say.</em></h1>
@@ -145,7 +145,7 @@ function drawReviews(
                 <label for="comment">Comment <span style="color:var(--color-text-muted); text-transform:none; font-weight:400">(optional)</span></label>
                 <textarea id="comment" name="comment" placeholder="Share your experience..."></textarea>
               </div>
-              <button type="submit" class="btn primary login">Submit Review</button>
+              <button type="submit" class="btn primary full">Submit Review</button>
             </form>
           </div>
         </div>

@@ -5,7 +5,7 @@
 ?>
 
 <?php function drawEquipment(array $equipment, array $types, string $activeType) { ?>
-<main class="equipment">
+<main class="equipment page alt">
   <section class="container">
 
     <h1 class="display">Our<br /><em>Equipment.</em></h1>

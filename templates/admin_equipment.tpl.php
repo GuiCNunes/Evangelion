@@ -6,7 +6,7 @@
 ?>
 
 <?php function drawAdminEquipment(array $equipment, ?Equipment $editItem = null, ?Session $session = null) { ?>
-<main class="admin">
+<main class="admin page alt">
   <div class="container">
 
     <h1 class="display">Manage<br /><em>Equipment.</em></h1>
@@ -142,7 +142,7 @@
               <input type="number" id="ce_qty" name="quantity" required min="1" value="1" />
             </div>
           </div>
-          <button type="submit" class="btn primary login">Add Equipment</button>
+          <button type="submit" class="btn primary full">Add Equipment</button>
         </form>
       </div>
     </div>
