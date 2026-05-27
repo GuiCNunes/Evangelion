@@ -36,6 +36,4 @@
 
 ## Credentials
 
-- admin/p4s5w0rd
-- member/1234
-- trainer/1234
+admin@gym.com pass: admin123

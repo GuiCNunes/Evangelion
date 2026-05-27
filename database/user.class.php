@@ -103,6 +103,48 @@
       return (bool) $stmt->fetch();
     }
 
+    static function getAll(PDO $db) : array {
+      $stmt = $db->prepare('
+        SELECT UserId, Username, Email, Name, Role, Photo, Bio, Specialization, Certifications
+        FROM User ORDER BY Role, Name
+      ');
+      $stmt->execute();
+      $users = array();
+      while ($row = $stmt->fetch())
+        $users[] = self::fromRow($row);
+      return $users;
+    }
+
+    static function countByRole(PDO $db, string $role) : int {
+      $stmt = $db->prepare('SELECT COUNT(*) FROM User WHERE Role = ?');
+      $stmt->execute(array($role));
+      return (int) $stmt->fetchColumn();
+    }
+
+    static function updateRole(PDO $db, int $id, string $role) : void {
+      $stmt = $db->prepare('UPDATE User SET Role = ? WHERE UserId = ?');
+      $stmt->execute(array($role, $id));
+    }
+
+    static function delete(PDO $db, int $id) : void {
+      $stmt = $db->prepare('DELETE FROM User WHERE UserId = ?');
+      $stmt->execute(array($id));
+    }
+
+    static function createWithRole(PDO $db, string $username, string $email, string $name,
+                                   string $password, string $role) : bool {
+      $stmt = $db->prepare('
+        INSERT INTO User (Username, Email, Password, Name, Role)
+        VALUES (?, ?, ?, ?, ?)
+      ');
+      try {
+        $stmt->execute(array($username, $email, password_hash($password, PASSWORD_DEFAULT), $name, $role));
+        return true;
+      } catch (PDOException $e) {
+        return false;
+      }
+    }
+
     private static function fromRow(array $row) : User {
       return new User(
         $row['UserId'],
