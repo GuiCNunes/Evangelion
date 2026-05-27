@@ -17,7 +17,7 @@ function drawReviews(
     array $classTypes,
     string $activeType,
     ?Session $session = null,
-    array $enrolledClasses = []
+    array $enrolledClasses = array()
 ) { ?>
 
 <main class="reviews">

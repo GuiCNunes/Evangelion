@@ -16,9 +16,9 @@
       $this->quantity = $quantity;
     }
 
-    public function isAvailable() : bool { return $this->status === 'available'; }
+    function isAvailable() : bool { return $this->status === 'available'; }
 
-    public function save(PDO $db) : void {
+    function save(PDO $db) : void {
       $stmt = $db->prepare('
         UPDATE Equipment SET Name = ?, Type = ?, Status = ?, Quantity = ?
         WHERE EquipmentId = ?
@@ -53,7 +53,7 @@
       $stmt->execute(array($id));
     }
 
-    private static function fromRow(array $row) : Equipment {
+    static function fromRow(array $row) : Equipment {
       return new Equipment($row['EquipmentId'], $row['Name'], $row['Type'], $row['Status'], $row['Quantity']);
     }
   }

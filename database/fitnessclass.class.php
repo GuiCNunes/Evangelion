@@ -30,7 +30,7 @@
       $this->enrolled    = $enrolled;
     }
 
-    public function hasSpace() : bool { return $this->enrolled < $this->capacity; }
+    function hasSpace() : bool { return $this->enrolled < $this->capacity; }
 
     static function getClasses(PDO $db, ?string $type = null, ?int $trainerId = null, ?string $day = null) : array {
       $where = array();
@@ -85,7 +85,7 @@
       $stmt->execute(array($name, $type, $trainerId, $capacity, $dayOfWeek, $startTime, $endTime, $description));
     }
 
-    public function update(PDO $db) : void {
+    function update(PDO $db) : void {
       $stmt = $db->prepare('
         UPDATE FitnessClass SET Name = ?, Type = ?, TrainerId = ?, Capacity = ?,
                DayOfWeek = ?, StartTime = ?, EndTime = ?, Description = ?
@@ -100,7 +100,7 @@
       $stmt->execute(array($id));
     }
 
-    private static function fromRow(array $row) : FitnessClass {
+    static function fromRow(array $row) : FitnessClass {
       return new FitnessClass(
         $row['ClassId'],
         $row['Name'],

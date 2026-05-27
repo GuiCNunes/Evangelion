@@ -25,11 +25,11 @@
       $this->certifications = $certifications;
     }
 
-    public function isAdmin()   : bool { return $this->role === 'admin';   }
-    public function isTrainer() : bool { return $this->role === 'trainer'; }
-    public function isMember()  : bool { return $this->role === 'member';  }
+    function isAdmin()   : bool { return $this->role === 'admin';   }
+    function isTrainer() : bool { return $this->role === 'trainer'; }
+    function isMember()  : bool { return $this->role === 'member';  }
 
-    public function save(PDO $db) : void {
+    function save(PDO $db) : void {
       $stmt = $db->prepare('
         UPDATE User SET Name = ?, Username = ?, Photo = ?, Bio = ?, Specialization = ?, Certifications = ?
         WHERE UserId = ?
@@ -38,7 +38,7 @@
                       $this->specialization, $this->certifications, $this->id));
     }
 
-    public function updatePassword(PDO $db, string $newPassword) : void {
+    function updatePassword(PDO $db, string $newPassword) : void {
       $stmt = $db->prepare('UPDATE User SET Password = ? WHERE UserId = ?');
       $stmt->execute(array(password_hash($newPassword, PASSWORD_DEFAULT), $this->id));
     }
@@ -145,7 +145,7 @@
       }
     }
 
-    private static function fromRow(array $row) : User {
+    static function fromRow(array $row) : User {
       return new User(
         $row['UserId'],
         $row['Username'],
