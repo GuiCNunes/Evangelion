@@ -8,7 +8,7 @@
 <?php function drawAdminClasses(array $classes, array $trainers, ?FitnessClass $editClass = null, ?Session $session = null) {
   $days = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday');
 ?>
-<main class="admin">
+<main class="admin page alt">
   <div class="container">
 
     <h1 class="display">Manage<br /><em>Classes.</em></h1>
@@ -196,7 +196,7 @@
             </label>
             <textarea id="cc_desc" name="description" placeholder="Describe the class..."></textarea>
           </div>
-          <button type="submit" class="btn primary login">Add Class</button>
+          <button type="submit" class="btn primary full">Add Class</button>
         </form>
       </div>
     </div>

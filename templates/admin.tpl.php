@@ -5,7 +5,7 @@
 ?>
 
 <?php function drawAdmin(int $memberCount, int $trainerCount, int $classCount, int $equipCount, ?Session $session = null) { ?>
-<main class="admin">
+<main class="admin page alt">
   <div class="container">
 
     <h1 class="display">Admin<br /><em>Panel.</em></h1>

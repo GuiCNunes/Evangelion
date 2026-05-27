@@ -16,7 +16,7 @@
   $activeDay = isset($_GET['day']) ? trim($_GET['day']) : '';
   $classes   = FitnessClass::getClasses($db, null, null, $activeDay !== '' ? $activeDay : null);
 
-  $enrolledIds = [];
+  $enrolledIds = array();
   if ($session->isLoggedIn()) {
     $enrollments = Enrollment::getMemberEnrollments($db, $session->getId());
     foreach ($enrollments as $e)

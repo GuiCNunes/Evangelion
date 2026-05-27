@@ -5,7 +5,7 @@
 ?>
 
 <?php function drawProfile(User $user, ?Session $session = null) { ?>
-<main class="profile">
+<main class="profile page centered">
   <h1 class="display">your<br /><em>profile.</em></h1>
   <div class="card wide">
     <header>
@@ -62,7 +62,7 @@
           />
         </div>
 
-        <button type="submit" class="btn primary login">Save Changes</button>
+        <button type="submit" class="btn primary full">Save Changes</button>
       </form>
 
     </div>
@@ -113,13 +113,13 @@
           />
         </div>
 
-        <button type="submit" class="btn primary login">Update Password</button>
+        <button type="submit" class="btn primary full">Update Password</button>
       </form>
     </div>
   </div>
 
   <?php if ($user->isMember()): ?>
-  <div class="plans">
+  <div class="plans section">
     <header>
       <span>membership</span>
       <h2>your plan</h2>

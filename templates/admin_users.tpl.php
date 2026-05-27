@@ -5,7 +5,7 @@
 ?>
 
 <?php function drawAdminUsers(array $users, ?Session $session = null) { ?>
-<main class="admin">
+<main class="admin page alt">
   <div class="container">
 
     <h1 class="display">Manage<br /><em>Users.</em></h1>
@@ -106,7 +106,7 @@
               <option value="admin">admin</option>
             </select>
           </div>
-          <button type="submit" class="btn primary login">Create User</button>
+          <button type="submit" class="btn primary full">Create User</button>
         </form>
       </div>
     </div>

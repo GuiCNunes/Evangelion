@@ -17,8 +17,8 @@
 
   $allTrainers = User::getTrainers($db);
 
-  $specializations = [];
-  $classCounts     = [];
+  $specializations = array();
+  $classCounts     = array();
   foreach ($allTrainers as $trainer) {
     $classes = FitnessClass::getClasses($db, null, $trainer->id);
     $classCounts[$trainer->id] = count($classes);
@@ -28,9 +28,10 @@
   $specializations = array_keys($specializations);
   sort($specializations);
 
-  $trainers = $activeSpec !== ''
-    ? array_filter($allTrainers, fn($t) => !empty(FitnessClass::getClasses($db, $activeSpec, $t->id)))
-    : $allTrainers;
+  $trainers = array();
+  foreach ($allTrainers as $t)
+    if ($activeSpec === '' || !empty(FitnessClass::getClasses($db, $activeSpec, $t->id)))
+      $trainers[] = $t;
 
   drawHeader($session, 'trainers');
   drawTrainers($trainers, $specializations, $activeSpec, $classCounts);

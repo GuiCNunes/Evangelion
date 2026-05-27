@@ -5,7 +5,7 @@
 ?>
 
 <?php function drawRegister(?Session $session = null) { ?>
-<main class="login">
+<main class="login page centered">
   <div class="card wide">
     <header>
       <span>join evangelion</span>
@@ -74,7 +74,7 @@
             required
           />
         </div>
-        <button type="submit" class="btn primary login">Create Account</button>
+        <button type="submit" class="btn primary full">Create Account</button>
       </form>
     </div>
     <footer>

@@ -22,9 +22,10 @@
       $types[] = $item->type;
   sort($types);
 
-  $equipment = $activeType !== ''
-    ? array_values(array_filter($allEquipment, fn($e) => $e->type === $activeType))
-    : $allEquipment;
+  $equipment = array();
+  foreach ($allEquipment as $e)
+    if ($activeType === '' || $e->type === $activeType)
+      $equipment[] = $e;
 
   drawHeader($session, 'equipment');
   drawEquipment($equipment, $types, $activeType);

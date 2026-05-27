@@ -53,7 +53,7 @@
 
 <?php } ?>
 
-<?php function drawHero(array $classes = [], int $memberCount = 0, int $trainerCount = 0) { ?>
+<?php function drawHero(array $classes = array(), int $memberCount = 0, int $trainerCount = 0) { ?>
   <main>
     <section class="hero">
       <div class="container">
