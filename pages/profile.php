@@ -14,6 +14,7 @@
 
   require_once(__DIR__ . '/../templates/main.tpl.php');
   require_once(__DIR__ . '/../templates/profile.tpl.php');
+  require_once(__DIR__ . '/../templates/plans.tpl.php');
 
   $db   = getDatabaseConnection();
   $user = User::getUser($db, $session->getId());

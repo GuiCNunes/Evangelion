@@ -118,5 +118,15 @@
     </div>
   </div>
 
+  <?php if ($user->isMember()): ?>
+  <div class="plans">
+    <header>
+      <span>membership</span>
+      <h2>your plan</h2>
+    </header>
+    <?php drawPlanGrid(); ?>
+  </div>
+  <?php endif; ?>
+
 </main>
 <?php } ?>

@@ -1,3 +1,14 @@
+.plans > .section:first-child {
+  padding-top: calc(var(--nav-height) + var(--space-12));
+}
+
+.plans .intro {
+  font-size: var(--fs-md);
+  color: var(--color-text-secondary);
+  font-weight: var(--fw-light);
+  max-width: 52ch;
+  line-height: var(--lh-relaxed);
+}
 
 .plans .grid {
   display: grid;
@@ -18,15 +29,19 @@
   align-items: flex-start;
 }
 
-.plans .card > .content {
-  flex: 1;
-}
-
 .plans .card > header > h1 {
   font-size: var(--fs-4xl);
 }
 
-.plan-card__badge {
+.plans .card > .content {
+  flex: 1;
+}
+
+.plans .card > footer > .btn {
+  width: 100%;
+}
+
+.planbadge {
   display: block;
   background-color: var(--color-accent);
   color: var(--color-text-inverse);
@@ -38,7 +53,7 @@
   text-align: center;
 }
 
-.plan-price {
+.planprice {
   display: flex;
   align-items: baseline;
   gap: 0.15rem;
@@ -51,7 +66,7 @@
   line-height: 1;
 }
 
-.plan-price > .currency {
+.planprice > .currency {
   font-size: var(--fs-lg);
   font-weight: var(--fw-semibold);
   color: var(--color-text-secondary);
@@ -60,7 +75,7 @@
   font-family: var(--font-body);
 }
 
-.plan-price > .period {
+.planprice > .period {
   font-size: var(--fs-sm);
   color: var(--color-text-muted);
   align-self: flex-end;
@@ -69,12 +84,19 @@
   font-weight: var(--fw-regular);
 }
 
-.card.inverse .plan-price { color: var(--color-text-inverse); }
-.card.inverse .plan-price > .currency,
-.card.inverse .plan-price > .period { color: rgba(254, 252, 249, 0.5); }
-.card.inverse .plan-feature.muted { color: rgba(254, 252, 249, 0.4); }
+.card.inverse .planprice { color: var(--color-text-inverse); }
+.card.inverse .planprice > .currency,
+.card.inverse .planprice > .period { color: rgba(254, 252, 249, 0.5); }
+.card.inverse .planfeature.muted { color: rgba(254, 252, 249, 0.4); }
 
-.plan-feature {
+.planfeatures {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  list-style: none;
+}
+
+.planfeature {
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
@@ -82,7 +104,7 @@
   line-height: 1.45;
 }
 
-.plan-feature__icon {
+.planicon {
   flex-shrink: 0;
   width: 1.2rem;
   height: 1.2rem;
@@ -94,22 +116,3 @@
   font-weight: var(--fw-black);
   margin-top: 0.1rem;
 }
-
-.plan-feature__icon--yes {
-  background-color: rgba(58, 125, 80, 0.14);
-  color: var(--color-green);
-}
-
-.plan-feature__icon--no {
-  background-color: rgba(217, 133, 122, 0.14);
-  color: var(--color-red);
-}
-
-@media (max-width: 992px) {
-  .plans .grid {
-    grid-template-columns: 1fr;
-    max-width: 480px;
-    margin-inline: auto;
-  }
-}
-
