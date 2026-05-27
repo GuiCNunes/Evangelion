@@ -8,6 +8,34 @@
     padding-inline: var(--content-padding);
   }
 
+  .page {
+    min-height: 100vh;
+    background-color: var(--color-bg);
+  }
+
+  .page.alt {
+    background-color: var(--color-bg-alt);
+  }
+
+  .page.centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: var(--nav-height);
+    padding-block: var(--space-20);
+  }
+
+  .page > .container {
+    padding-top: var(--nav-height);
+    padding-bottom: var(--space-20);
+  }
+
+  .page > .container > h1,
+  .page > h1 {
+    padding-top: var(--space-10);
+    margin-bottom: var(--space-8);
+  }
+
   .section header {
     display: flex;
     align-items: flex-end;
@@ -41,5 +69,15 @@
     flex-wrap: wrap;
     gap: var(--space-2);
     margin-bottom: var(--space-10);
+  }
+
+  .empty {
+    padding: var(--space-16);
+    text-align: center;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-secondary);
+    font-size: var(--fs-md);
   }
 }
