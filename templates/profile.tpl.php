@@ -119,13 +119,13 @@
   </div>
 
   <?php if ($user->isMember()): ?>
-  <div class="plans section">
+  <section class="plans section">
     <header>
       <span>membership</span>
       <h2>your plan</h2>
     </header>
     <?php drawPlanGrid(); ?>
-  </div>
+  </section>
   <?php endif; ?>
 
 </main>

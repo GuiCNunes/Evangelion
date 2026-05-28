@@ -21,12 +21,12 @@ function drawReviews(
 ) { ?>
 
 <main class="reviews page alt">
-  <section class="container">
+  <div class="container">
 
     <h1 class="display">What <em>our</em></br> athletes <em>say.</em></h1>
 
     <?php if (!empty($classTypes)): ?>
-    <div class="filters">
+    <nav class="filters">
       <a href="reviews.php"
          class="btn sm <?= $activeType === '' ? 'primary' : 'ghost' ?>">
         All
@@ -37,7 +37,7 @@ function drawReviews(
           <?= htmlspecialchars($type) ?>
         </a>
       <?php endforeach; ?>
-    </div>
+    </nav>
     <?php endif; ?>
 
     <?php if (empty($reviews)): ?>
@@ -53,28 +53,28 @@ function drawReviews(
           <article>
             <?= renderStars($review->rating) ?>
 
-            <div class="content">
+            <blockquote class="content">
               <?php if ($review->comment): ?>
                 "<?= htmlspecialchars($review->comment) ?>"
               <?php else: ?>
                 <em style="color: var(--color-text-muted)">No comment left.</em>
               <?php endif; ?>
-            </div>
+            </blockquote>
 
-            <div class="meta">
+            <footer class="meta">
               <div class="author">
                 <span><?= htmlspecialchars($review->memberName ?? 'Anonymous') ?></span>
               </div>
               <?php if ($review->className): ?>
                 <span class="badge accent"><?= htmlspecialchars($review->className) ?></span>
               <?php endif; ?>
-            </div>
+            </footer>
           </article>
         <?php endforeach; ?>
       </div>
     <?php endif; ?>
 
-    <div class="submit">
+    <section class="submit">
       <?php if (!$session || !$session->isLoggedIn()): ?>
 
         <div class="card wide">
@@ -151,9 +151,9 @@ function drawReviews(
         </div>
 
       <?php endif; ?>
-    </div>
+    </section>
 
-  </section>
+  </div>
 </main>
 
 <?php } ?>

@@ -23,7 +23,7 @@ function drawSchedule(array $classes, array $enrolledIds, string $activeDay, ?Se
       </p>
     <?php endforeach; endif; ?>
 
-    <div class="filters">
+    <nav class="filters">
       <a href="schedule.php"
          class="btn sm <?= $activeDay === '' ? 'primary' : 'ghost' ?>">All</a>
       <?php foreach ($days as $day): ?>
@@ -32,7 +32,7 @@ function drawSchedule(array $classes, array $enrolledIds, string $activeDay, ?Se
           <?= substr($day, 0, 3) ?>
         </a>
       <?php endforeach; ?>
-    </div>
+    </nav>
 
     <?php
     $hasAny = false;
@@ -45,17 +45,17 @@ function drawSchedule(array $classes, array $enrolledIds, string $activeDay, ?Se
 
       <?php foreach ($days as $day): ?>
         <?php if (empty($byDay[$day])) continue; ?>
-        <div class="day">
+        <section class="day">
           <p>
             <?= htmlspecialchars($day) ?>
             <?php if ($day === $today): ?><span class="badge accent sm">today</span><?php endif; ?>
           </p>
-          <div class="list">
+          <ul class="list">
             <?php foreach ($byDay[$day] as $class):
               $enrolled = isset($enrolledIds[$class->id]);
               $full     = !$class->hasSpace();
             ?>
-            <div class="item">
+            <li class="item">
               <span class="time">
                 <?= htmlspecialchars($class->startTime) ?><br />
                 <?= htmlspecialchars($class->endTime) ?>
@@ -89,10 +89,10 @@ function drawSchedule(array $classes, array $enrolledIds, string $activeDay, ?Se
                   </form>
                 <?php endif; ?>
               </div>
-            </div>
+            </li>
             <?php endforeach; ?>
-          </div>
-        </div>
+          </ul>
+        </section>
       <?php endforeach; ?>
 
     <?php endif; ?>

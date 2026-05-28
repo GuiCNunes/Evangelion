@@ -6,11 +6,11 @@
 function drawTrainers(array $trainers, array $specializations, string $activeSpec, array $classCounts) {
 ?>
 <main class="trainers page alt">
-  <section class="container">
+  <div class="container">
 
     <h1 class="display">Our<br /><em>Trainers.</em></h1>
 
-    <div class="filters">
+    <nav class="filters">
       <a href="trainers.php"
          class="btn sm <?= $activeSpec === '' ? 'primary' : 'ghost' ?>">All</a>
       <?php foreach ($specializations as $spec): ?>
@@ -19,7 +19,7 @@ function drawTrainers(array $trainers, array $specializations, string $activeSpe
           <?= htmlspecialchars($spec) ?>
         </a>
       <?php endforeach; ?>
-    </div>
+    </nav>
 
     <?php if (empty($trainers)): ?>
       <div class="empty">
@@ -76,7 +76,7 @@ function drawTrainers(array $trainers, array $specializations, string $activeSpe
 
     <?php endif; ?>
 
-  </section>
+  </div>
 </main>
 
 <?php } ?>
