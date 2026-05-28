@@ -75,7 +75,7 @@ INSERT INTO User (Username, Email, Password, Name, Role)
     VALUES ('admin', 'admin@gym.com', '$2y$10$placeholder_hash_admin', 'Admin User', 'admin');
 
 INSERT INTO User (Username, Email, Password, Name, Role, Bio, Specialization, Certifications)
-    VALUES ('trainer_ana', 'ana@gym.com', '$2y$10$placeholder_hash_ana', 'Ana Silva', 'trainer',
+    VALUES ('cristiano_ronaldo', 'cristiano@gym.com', '$2y$10$placeholder_hash_ana', 'Cristiano Ronaldo', 'trainer',
             'Certified yoga and pilates instructor with 5 years experience.', 'Yoga, Pilates', 'ACE CPT');
 
 INSERT INTO User (Username, Email, Password, Name, Role, Bio, Specialization, Certifications)
