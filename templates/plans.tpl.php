@@ -1,6 +1,6 @@
 <?php function drawPlanGrid() { ?>
   <div class="grid">
-    <div class="card">
+    <article class="card">
       <header>
         <span>plan 01</span>
         <h1>Basic</h1>
@@ -39,8 +39,8 @@
       <footer>
         <a href="register.php" class="btn ghost lg">Get Started</a>
       </footer>
-    </div>
-    <div class="card special">
+    </article>
+    <article class="card special">
       <div class="planbadge">Most Popular</div>
       <header>
         <span>plan 02</span>
@@ -76,8 +76,8 @@
       <footer>
         <a href="register.php" class="btn primary lg">Get Started</a>
       </footer>
-    </div>
-    <div class="card">
+    </article>
+    <article class="card">
       <header>
         <span>plan 03</span>
         <h1>Premium</h1>
@@ -112,7 +112,7 @@
       <footer>
         <a href="register.php" class="btn ghost lg">Get Started</a>
       </footer>
-    </div>
+    </article>
   </div>
 <?php } ?>
 

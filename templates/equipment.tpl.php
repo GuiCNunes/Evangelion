@@ -6,11 +6,11 @@
 
 <?php function drawEquipment(array $equipment, array $types, string $activeType) { ?>
 <main class="equipment page alt">
-  <section class="container">
+  <div class="container">
 
     <h1 class="display">Our<br /><em>Equipment.</em></h1>
 
-    <div class="filters">
+    <nav class="filters">
       <a href="equipment.php"
          class="btn sm <?= $activeType === '' ? 'primary' : 'ghost' ?>">All</a>
       <?php foreach ($types as $type): ?>
@@ -19,7 +19,7 @@
           <?= htmlspecialchars($type) ?>
         </a>
       <?php endforeach; ?>
-    </div>
+    </nav>
 
     <?php if (empty($equipment)): ?>
       <div class="empty">
@@ -52,6 +52,6 @@
 
     <?php endif; ?>
 
-  </section>
+  </div>
 </main>
 <?php } ?>
