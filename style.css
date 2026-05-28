@@ -1,21 +1,23 @@
 @import "css/general/reset.css";
 @import "css/general/variables.css";
 @import "css/general/typography.css";
+
+@import "css/general/layout.css";
+@import "css/general/responsive.css";
+
 @import "css/components/components.css";
 @import "css/components/buttons.css";
 @import "css/components/badges.css";
-@import "css/components/photo.css";
-@import "css/components/cards/schedule.css";
-@import "css/components/cards/cards.css";
-@import "css/components/login.css";
-@import "css/components/profile.css";
-@import "css/components/reviews.css";
-@import "css/components/trainers.css";
-@import "css/components/equipment.css";
-@import "css/components/schedule.css";
-@import "css/components/plans.css";
+@import "css/components/cards.css";
 @import "css/components/forms.css";
+@import "css/components/photo.css";
 @import "css/components/statBlock.css";
-@import "css/components/admin.css";
-@import "css/general/layout.css";
-@import "css/general/responsive.css";
+
+@import "css/pages/login.css";
+@import "css/pages/profile.css";
+@import "css/pages/reviews.css";
+@import "css/pages/trainers.css";
+@import "css/pages/equipment.css";
+@import "css/pages/schedule.css";
+@import "css/pages/plans.css";
+@import "css/pages/admin.css";
