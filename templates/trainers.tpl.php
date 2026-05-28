@@ -3,7 +3,7 @@
 ?>
 
 <?php
-function drawTrainers(array $trainers, array $specializations, string $activeSpec, array $classCounts) {
+function drawTrainers(array $trainers, array $specializations, string $activeSpec, array $trainerClasses) {
 ?>
 <main class="trainers page alt">
   <div class="container">
@@ -64,10 +64,20 @@ function drawTrainers(array $trainers, array $specializations, string $activeSpe
           </div>
 
           <footer>
-            <div class="stat">
-              <span><?= $classCounts[$trainer->id] ?? 0 ?></span>
-              <p>classes / week</p>
-            </div>
+            <?php $classes = $trainerClasses[$trainer->id] ?? []; ?>
+            <?php if (!empty($classes)): ?>
+              <ul>
+                <?php foreach ($classes as $c): ?>
+                  <li>
+                    <span class="badge accent sm"><?= htmlspecialchars($c->type) ?></span>
+                    <span><?= htmlspecialchars($c->name) ?></span>
+                    <span><?= substr($c->dayOfWeek, 0, 3) ?> · <?= htmlspecialchars($c->startTime) ?></span>
+                  </li>
+                <?php endforeach; ?>
+              </ul>
+            <?php else: ?>
+              <p>No classes assigned.</p>
+            <?php endif; ?>
           </footer>
 
         </article>

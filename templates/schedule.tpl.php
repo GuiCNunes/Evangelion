@@ -5,7 +5,25 @@
 ?>
 
 <?php
-function drawSchedule(array $classes, array $enrolledIds, string $activeDay, ?Session $session = null) {
+function scheduleUrl(string $day, string $type, int $trainer): string {
+  $params = [];
+  if ($day)     $params['day']     = $day;
+  if ($type)    $params['type']    = $type;
+  if ($trainer) $params['trainer'] = $trainer;
+  $qs = http_build_query($params);
+  return 'schedule.php' . ($qs ? '?' . $qs : '');
+}
+
+function drawSchedule(
+  array $classes,
+  array $enrolledIds,
+  string $activeDay,
+  string $activeType,
+  int $activeTrainer,
+  array $types,
+  array $trainersMap,
+  ?Session $session = null
+) {
   $days  = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   $byDay = array_fill_keys($days, array());
   foreach ($classes as $class)
@@ -23,23 +41,62 @@ function drawSchedule(array $classes, array $enrolledIds, string $activeDay, ?Se
       </p>
     <?php endforeach; endif; ?>
 
-    <nav class="filters">
-      <a href="schedule.php"
-         class="btn sm <?= $activeDay === '' ? 'primary' : 'ghost' ?>">All</a>
-      <?php foreach ($days as $day): ?>
-        <a href="schedule.php?day=<?= urlencode($day) ?>"
-           class="btn sm <?= $activeDay === $day ? 'primary' : 'ghost' ?><?= $day === $today ? ' today' : '' ?>">
-          <?= substr($day, 0, 3) ?>
-        </a>
-      <?php endforeach; ?>
-    </nav>
+    <div class="filterrows">
+
+      <div>
+        <p>Day</p>
+        <nav class="filters">
+          <a href="<?= scheduleUrl('', $activeType, $activeTrainer) ?>"
+             class="btn sm <?= $activeDay === '' ? 'primary' : 'ghost' ?>">All</a>
+          <?php foreach ($days as $day): ?>
+            <a href="<?= scheduleUrl($day, $activeType, $activeTrainer) ?>"
+               class="btn sm <?= $activeDay === $day ? 'primary' : 'ghost' ?><?= $day === $today ? ' today' : '' ?>">
+              <?= substr($day, 0, 3) ?>
+            </a>
+          <?php endforeach; ?>
+        </nav>
+      </div>
+
+      <?php if (!empty($types)): ?>
+      <div>
+        <p>Type</p>
+        <nav class="filters">
+          <a href="<?= scheduleUrl($activeDay, '', $activeTrainer) ?>"
+             class="btn sm <?= $activeType === '' ? 'primary' : 'ghost' ?>">All</a>
+          <?php foreach ($types as $type): ?>
+            <a href="<?= scheduleUrl($activeDay, $type, $activeTrainer) ?>"
+               class="btn sm <?= $activeType === $type ? 'primary' : 'ghost' ?>">
+              <?= htmlspecialchars($type) ?>
+            </a>
+          <?php endforeach; ?>
+        </nav>
+      </div>
+      <?php endif; ?>
+
+      <?php if (!empty($trainersMap)): ?>
+      <div>
+        <p>Trainer</p>
+        <nav class="filters">
+          <a href="<?= scheduleUrl($activeDay, $activeType, 0) ?>"
+             class="btn sm <?= $activeTrainer === 0 ? 'primary' : 'ghost' ?>">All</a>
+          <?php foreach ($trainersMap as $tid => $tname): ?>
+            <a href="<?= scheduleUrl($activeDay, $activeType, $tid) ?>"
+               class="btn sm <?= $activeTrainer === $tid ? 'primary' : 'ghost' ?>">
+              <?= htmlspecialchars($tname) ?>
+            </a>
+          <?php endforeach; ?>
+        </nav>
+      </div>
+      <?php endif; ?>
+
+    </div>
 
     <?php
     $hasAny = false;
     foreach ($byDay as $dayclasses) if (!empty($dayclasses)) { $hasAny = true; break; }
     if (!$hasAny): ?>
       <div class="empty">
-        <p>No classes scheduled<?= $activeDay ? ' for ' . htmlspecialchars($activeDay) : '' ?>.</p>
+        <p>No classes found.</p>
       </div>
     <?php else: ?>
 

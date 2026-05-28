@@ -13,8 +13,27 @@
 
   $db = getDatabaseConnection();
 
-  $activeDay = isset($_GET['day']) ? trim($_GET['day']) : '';
-  $classes   = FitnessClass::getClasses($db, null, null, $activeDay !== '' ? $activeDay : null);
+  $activeDay     = trim($_GET['day']     ?? '');
+  $activeType    = trim($_GET['type']    ?? '');
+  $activeTrainer = (int) ($_GET['trainer'] ?? 0);
+
+  $allClasses  = FitnessClass::getClasses($db);
+  $types       = [];
+  $trainersMap = [];
+  foreach ($allClasses as $c) {
+    $types[$c->type] = true;
+    if ($c->trainerId) $trainersMap[$c->trainerId] = $c->trainerName;
+  }
+  $types = array_keys($types);
+  sort($types);
+  asort($trainersMap);
+
+  $classes = FitnessClass::getClasses(
+    $db,
+    $activeType    ?: null,
+    $activeTrainer > 0 ? $activeTrainer : null,
+    $activeDay     ?: null
+  );
 
   $enrolledIds = array();
   if ($session->isLoggedIn()) {
@@ -24,6 +43,6 @@
   }
 
   drawHeader($session, 'schedule');
-  drawSchedule($classes, $enrolledIds, $activeDay, $session);
+  drawSchedule($classes, $enrolledIds, $activeDay, $activeType, $activeTrainer, $types, $trainersMap, $session);
   drawFooter();
 ?>

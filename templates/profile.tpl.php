@@ -4,7 +4,7 @@
   require_once(__DIR__ . '/../utils/session.php');
 ?>
 
-<?php function drawProfile(User $user, ?Session $session = null) { ?>
+<?php function drawProfile(User $user, array $trainerClasses = [], ?Session $session = null) { ?>
 <main class="profile page centered">
   <h1 class="display">your<br /><em>profile.</em></h1>
   <div class="card wide">
@@ -117,6 +117,70 @@
       </form>
     </div>
   </div>
+
+  <?php if ($user->isTrainer()): ?>
+
+  <div class="card wide">
+    <header>
+      <span>public profile</span>
+      <h1>Trainer Info</h1>
+    </header>
+    <div class="content">
+      <form method="post" action="../actions/action_trainer_profile.php">
+        <input type="hidden" name="csrf" value="<?=$session->generateCsrf()?>">
+        <div class="form">
+          <label for="bio">Bio</label>
+          <textarea id="bio" name="bio" placeholder="Tell members about yourself..."><?= htmlspecialchars($user->bio ?? '') ?></textarea>
+        </div>
+        <div class="form">
+          <label for="specialization">Specializations <span style="text-transform:none; font-weight:400">(comma-separated)</span></label>
+          <input type="text" id="specialization" name="specialization"
+                 value="<?= htmlspecialchars($user->specialization ?? '') ?>"
+                 placeholder="Yoga, HIIT, Pilates" />
+        </div>
+        <div class="form">
+          <label for="certifications">Certifications</label>
+          <input type="text" id="certifications" name="certifications"
+                 value="<?= htmlspecialchars($user->certifications ?? '') ?>"
+                 placeholder="ACE, NASM..." />
+        </div>
+        <button type="submit" class="btn primary full">Save Trainer Info</button>
+      </form>
+    </div>
+  </div>
+
+  <?php if (!empty($trainerClasses)): ?>
+  <div class="card wide">
+    <header>
+      <span>assigned classes</span>
+      <h1>Your Schedule</h1>
+    </header>
+    <div class="content">
+      <div class="tablescroll"><div class="admintable">
+        <div class="row head">
+          <span>Class</span>
+          <span>Type</span>
+          <span>Day</span>
+          <span>Time</span>
+          <span>Spots</span>
+          <span></span>
+        </div>
+        <?php foreach ($trainerClasses as $class): ?>
+        <div class="row">
+          <span><?= htmlspecialchars($class->name) ?></span>
+          <span><span class="badge accent sm"><?= htmlspecialchars($class->type) ?></span></span>
+          <span class="muted"><?= htmlspecialchars($class->dayOfWeek) ?></span>
+          <span class="mono"><?= htmlspecialchars($class->startTime) ?>–<?= htmlspecialchars($class->endTime) ?></span>
+          <span class="mono"><?= $class->enrolled ?>/<?= $class->capacity ?></span>
+          <span class="actions"><a href="roster.php?class=<?= $class->id ?>" class="btn ghost sm">Roster</a></span>
+        </div>
+        <?php endforeach; ?>
+      </div></div>
+    </div>
+  </div>
+  <?php endif; ?>
+
+  <?php endif; ?>
 
   <?php if ($user->isMember()): ?>
   <section class="plans section">

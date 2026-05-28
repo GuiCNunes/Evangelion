@@ -17,11 +17,11 @@
 
   $allTrainers = User::getTrainers($db);
 
-  $specializations = array();
-  $classCounts     = array();
+  $specializations  = array();
+  $trainerClasses   = array();
   foreach ($allTrainers as $trainer) {
     $classes = FitnessClass::getClasses($db, null, $trainer->id);
-    $classCounts[$trainer->id] = count($classes);
+    $trainerClasses[$trainer->id] = $classes;
     foreach ($classes as $class)
       $specializations[$class->type] = true;
   }
@@ -30,11 +30,11 @@
 
   $trainers = array();
   foreach ($allTrainers as $t)
-    if ($activeSpec === '' || !empty(FitnessClass::getClasses($db, $activeSpec, $t->id)))
+    if ($activeSpec === '' || !empty(array_filter($trainerClasses[$t->id], fn($c) => $c->type === $activeSpec)))
       $trainers[] = $t;
 
   drawHeader($session, 'trainers');
-  drawTrainers($trainers, $specializations, $activeSpec, $classCounts);
+  drawTrainers($trainers, $specializations, $activeSpec, $trainerClasses);
   drawFooter();
 ?>
 
