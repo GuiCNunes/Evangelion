@@ -11,6 +11,7 @@
 
   require_once(__DIR__ . '/../database/connection.db.php');
   require_once(__DIR__ . '/../database/user.class.php');
+  require_once(__DIR__ . '/../database/fitnessclass.class.php');
 
   require_once(__DIR__ . '/../templates/main.tpl.php');
   require_once(__DIR__ . '/../templates/profile.tpl.php');
@@ -25,7 +26,11 @@
     exit;
   }
 
+  $trainerClasses = $user->isTrainer()
+    ? FitnessClass::getClasses($db, null, $user->id)
+    : [];
+
   drawHeader($session, 'profile');
-  drawProfile($user, $session);
+  drawProfile($user, $trainerClasses, $session);
   drawFooter();
 ?>
