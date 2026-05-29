@@ -105,7 +105,7 @@
                 </ul>
               <?php endif; ?>
               <footer>
-                <a href="index.php" class="btn ghost sm" style="width: 100%;">View Full Schedule</a>
+                <a href="schedule.php" class="btn ghost sm" style="width: 100%;">View Full Schedule</a>
               </footer>
             </div>
           </div>
@@ -191,8 +191,8 @@
           <p>Platform</p>
           <ul>
             <li><a href="schedule.php">Class Schedule</a></li>
-            <li><a href="index.php">Trainers</a></li>
-            <li><a href="index.php">Equipment</a></li>
+            <li><a href="trainers.php">Trainers</a></li>
+            <li><a href="equipment.php">Equipment</a></li>
           </ul>
         </nav>
         <nav>
