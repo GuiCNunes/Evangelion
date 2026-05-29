@@ -69,7 +69,7 @@
               EVANGELION brings together members and trainers in one platform.
             </p>
             <div>
-              <a href="index.php" class="btn primary lg">Start Your Journey</a>
+              <a href="register.php" class="btn primary lg">Start Your Journey</a>
             </div>
             <section class="stats">
               <article class="stat">
