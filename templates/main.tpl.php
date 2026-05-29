@@ -121,30 +121,42 @@
             <h2>everything you need</h2>
           </div>
         </header>
-        <div class="features">
+        <div id="features">
           <article>
-            <h3>class scheduling</h3>
-            <p>Browse several classes. Enroll with one click.</p>
+            <a href="schedule.php">
+              <h3>class scheduling</h3>
+              <p>Browse several classes. Enroll with one click.</p>
+            </a>
           </article>
           <article>
-            <h3>Trainer profiles</h3>
-            <p>Explore our expert trainers.</p>
+            <a href="trainers.php">
+              <h3>Trainer profiles</h3>
+              <p>Explore our expert trainers.</p>
+            </a>
           </article>
           <article>
-            <h3>equipment status</h3>
-            <p>Check real-time availability of every equipment.</p>
+            <a href="equipment.php">
+              <h3>equipment status</h3>
+              <p>Check real-time availability of every equipment.</p>
+            </a>
           </article>
           <article>
-            <h3>Reviews & feedback</h3>
-            <p>Leave ratings and reviews for classes you've attended. Your feedback helps everyone.</p>
+            <a href="reviews.php">
+              <h3>Reviews & feedback</h3>
+              <p>Leave ratings and reviews for classes you've attended. Your feedback helps everyone.</p>
+            </a>
           </article>
           <article>
-            <h3>member menu</h3>
-            <p>Update your photo, bio, and preferences anytime.</p>
+            <a href="profile.php">
+              <h3>member menu</h3>
+              <p>Update your photo, bio, and preferences anytime.</p>
+            </a>
           </article>
           <article>
-            <h3>membership plans</h3>
-            <p>Choose the perfect plan for your fitness journey.</p>
+            <a href="plans.php">
+              <h3>membership plans</h3>
+              <p>Choose the perfect plan for your fitness journey.</p>
+            </a>
           </article>
         </div>
       </div>
