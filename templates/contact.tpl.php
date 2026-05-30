@@ -102,4 +102,5 @@
     </div>
   </div>
 </main>
+<script src="../js/contact.js"></script>
 <?php } ?>

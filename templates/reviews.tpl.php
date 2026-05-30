@@ -155,5 +155,5 @@ function drawReviews(
 
   </div>
 </main>
-
+<script src="../js/reviews.js"></script>
 <?php } ?>
