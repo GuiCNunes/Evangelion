@@ -1,5 +1,4 @@
 <?php
-  declare(strict_types = 1);
 
   require_once(__DIR__ . '/../utils/session.php');
   $session = new Session();
@@ -17,14 +16,14 @@
   $days   = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday');
 
   if ($action === 'create') {
-    $name        = trim($_POST['name']        ?? '');
-    $type        = trim($_POST['type']        ?? '');
-    $trainerId   = (int) ($_POST['trainer_id']  ?? 0);
-    $dayOfWeek   = $_POST['day_of_week']        ?? '';
-    $startTime   = $_POST['start_time']         ?? '';
-    $endTime     = $_POST['end_time']           ?? '';
-    $capacity    = (int) ($_POST['capacity']    ?? 20);
-    $description = trim($_POST['description']   ?? '');
+    $name = trim($_POST['name'] ?? '');
+    $type = trim($_POST['type'] ?? '');
+    $trainerId = (int) ($_POST['trainer_id'] ?? 0);
+    $dayOfWeek = $_POST['day_of_week'] ?? '';
+    $startTime = $_POST['start_time'] ?? '';
+    $endTime = $_POST['end_time'] ?? '';
+    $capacity = (int) ($_POST['capacity'] ?? 20);
+    $description = trim($_POST['description'] ?? '');
 
     if (!in_array($dayOfWeek, $days, true)) {
       $session->addMessage('error', 'Invalid day of week.');
@@ -39,15 +38,15 @@
     header('Location: ../pages/admin_classes.php');
 
   } elseif ($action === 'update') {
-    $classId     = (int) ($_POST['class_id']    ?? 0);
-    $name        = trim($_POST['name']          ?? '');
-    $type        = trim($_POST['type']          ?? '');
-    $trainerId   = (int) ($_POST['trainer_id']  ?? 0);
-    $dayOfWeek   = $_POST['day_of_week']        ?? '';
-    $startTime   = $_POST['start_time']         ?? '';
-    $endTime     = $_POST['end_time']           ?? '';
-    $capacity    = (int) ($_POST['capacity']    ?? 20);
-    $description = trim($_POST['description']   ?? '');
+    $classId = (int) ($_POST['class_id'] ?? 0);
+    $name = trim($_POST['name'] ?? '');
+    $type = trim($_POST['type'] ?? '');
+    $trainerId = (int) ($_POST['trainer_id'] ?? 0);
+    $dayOfWeek = $_POST['day_of_week'] ?? '';
+    $startTime = $_POST['start_time'] ?? '';
+    $endTime = $_POST['end_time'] ?? '';
+    $capacity = (int) ($_POST['capacity'] ?? 20);
+    $description = trim($_POST['description'] ?? '');
 
     $class = $classId > 0 ? FitnessClass::getClass($db, $classId) : null;
 
@@ -61,13 +60,13 @@
       $session->addMessage('error', 'Please fill all required fields.');
       header('Location: ../pages/admin_classes.php?edit=' . $classId);
     } else {
-      $class->name        = $name;
-      $class->type        = $type;
-      $class->trainerId   = $trainerId > 0 ? $trainerId : null;
-      $class->dayOfWeek   = $dayOfWeek;
-      $class->startTime   = $startTime;
-      $class->endTime     = $endTime;
-      $class->capacity    = $capacity;
+      $class->name = $name;
+      $class->type = $type;
+      $class->trainerId = $trainerId > 0 ? $trainerId : null;
+      $class->dayOfWeek = $dayOfWeek;
+      $class->startTime = $startTime;
+      $class->endTime = $endTime;
+      $class->capacity = $capacity;
       $class->description = $description !== '' ? $description : null;
       $class->update($db);
       $session->addMessage('success', 'Class updated.');

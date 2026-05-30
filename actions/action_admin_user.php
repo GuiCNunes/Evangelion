@@ -1,5 +1,4 @@
 <?php
-  declare(strict_types = 1);
 
   require_once(__DIR__ . '/../utils/session.php');
   $session = new Session();
@@ -16,11 +15,11 @@
   $action = $_POST['_action'] ?? '';
 
   if ($action === 'create') {
-    $name     = trim($_POST['name']     ?? '');
+    $name = trim($_POST['name'] ?? '');
     $username = trim($_POST['username'] ?? '');
-    $email    = trim($_POST['email']    ?? '');
-    $password = $_POST['password']      ?? '';
-    $role     = $_POST['role']          ?? 'member';
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $role = $_POST['role'] ?? 'member';
 
     if (!in_array($role, array('member', 'trainer', 'admin'), true))
       $role = 'member';
@@ -38,7 +37,7 @@
 
   } elseif ($action === 'role') {
     $userId = (int) ($_POST['user_id'] ?? 0);
-    $role   = $_POST['role']           ?? '';
+    $role = $_POST['role'] ?? '';
 
     if ($userId > 0 && in_array($role, array('member', 'trainer', 'admin'), true)) {
       User::updateRole($db, $userId, $role);
