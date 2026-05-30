@@ -207,7 +207,7 @@
           <p>Info</p>
           <ul>
             <li><a href="index.php">About EVANGELION</a></li>
-            <li><a href="index.php">Contact Us</a></li>
+            <li><a href="contact.php">Contact Us</a></li>
           </ul>
         </nav>
       </div>
