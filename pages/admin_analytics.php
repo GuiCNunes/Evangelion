@@ -22,15 +22,15 @@
   usort($classes, fn($a, $b) => $b->enrolled - $a->enrolled);
   $topClasses = array_slice($classes, 0, 5);
 
-  $equipment        = Equipment::getAll($db);
-  $equipAvailable   = count(array_filter($equipment, fn($e) => $e->status === 'available'));
+  $equipment = Equipment::getAll($db);
+  $equipAvailable = count(array_filter($equipment, fn($e) => $e->status === 'available'));
   $equipMaintenance = count(array_filter($equipment, fn($e) => $e->status === 'maintenance'));
   $equipUnavailable = count(array_filter($equipment, fn($e) => $e->status === 'unavailable'));
 
-  $memberCount      = User::countByRole($db, 'member');
+  $memberCount = User::countByRole($db, 'member');
   $totalEnrollments = Enrollment::countAll($db);
-  $activeMembers    = Enrollment::countActiveMembers($db);
-  $classesAtCap     = count(array_filter($classes, fn($c) => $c->enrolled >= $c->capacity));
+  $activeMembers = Enrollment::countActiveMembers($db);
+  $classesAtCap = count(array_filter($classes, fn($c) => $c->enrolled >= $c->capacity));
 
   drawHeader($session, 'admin');
   drawAdminAnalytics($topClasses, $memberCount, $activeMembers, $totalEnrollments, $classesAtCap, $equipAvailable, $equipMaintenance, $equipUnavailable, $session);
