@@ -1,15 +1,15 @@
 <?php
   class Session {
-    private array $messages;
+    private $messages;
 
     public function __construct() {
       session_start();
 
-      $this->messages = isset($_SESSION['messages']) ? $_SESSION['messages'] : array();
+      $this->messages = isset($_SESSION['messages']) ? $_SESSION['messages'] : [];
       unset($_SESSION['messages']);
     }
 
-    function isLoggedIn() : bool {
+    function isLoggedIn() {
       return isset($_SESSION['id']);
     }
 
@@ -17,56 +17,56 @@
       session_destroy();
     }
 
-    function getId() : ?int {
+    function getId() {
       return isset($_SESSION['id']) ? $_SESSION['id'] : null;
     }
 
-    function getName() : ?string {
+    function getName() {
       return isset($_SESSION['name']) ? $_SESSION['name'] : null;
     }
 
-    function getRole() : ?string {
+    function getRole() {
       return isset($_SESSION['role']) ? $_SESSION['role'] : null;
     }
 
-    function setId(int $id) {
+    function setId($id) {
       $_SESSION['id'] = $id;
     }
 
-    function setName(string $name) {
+    function setName($name) {
       $_SESSION['name'] = $name;
     }
 
-    function setRole(string $role) {
+    function setRole($role) {
       $_SESSION['role'] = $role;
     }
 
-    function isAdmin() : bool {
+    function isAdmin() {
       return $this->getRole() === 'admin';
     }
 
-    function isTrainer() : bool {
+    function isTrainer() {
       return $this->getRole() === 'trainer';
     }
 
-    function generateCsrf() : string {
+    function generateCsrf() {
       if (!isset($_SESSION['csrf']))
         $_SESSION['csrf'] = bin2hex(openssl_random_pseudo_bytes(32));
       return $_SESSION['csrf'];
     }
 
-    function validateCsrf(string $token) {
+    function validateCsrf($token) {
       if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== $token) {
         $this->addMessage('error', 'Invalid request. Please try again.');
         die(header('Location: ../pages/index.php'));
       }
     }
 
-    function addMessage(string $type, string $text) {
-      $_SESSION['messages'][] = array('type' => $type, 'text' => $text);
+    function addMessage($type, $text) {
+      $_SESSION['messages'][] = ['type' => $type, 'text' => $text];
     }
 
-    function getMessages() : array {
+    function getMessages() {
       return $this->messages;
     }
   }

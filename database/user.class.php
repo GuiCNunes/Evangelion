@@ -14,31 +14,31 @@
 
     public function __construct(int $id, string $username, string $email, string $name, string $role,
                                 ?string $photo, ?string $bio, ?string $specialization, ?string $certifications) {
-      $this->id             = $id;
-      $this->username       = $username;
-      $this->email          = $email;
-      $this->name           = $name;
-      $this->role           = $role;
-      $this->photo          = $photo;
-      $this->bio            = $bio;
+      $this->id = $id;
+      $this->username = $username;
+      $this->email = $email;
+      $this->name = $name;
+      $this->role = $role;
+      $this->photo = $photo;
+      $this->bio = $bio;
       $this->specialization = $specialization;
       $this->certifications = $certifications;
     }
 
-    function isAdmin()   : bool { return $this->role === 'admin';   }
-    function isTrainer() : bool { return $this->role === 'trainer'; }
-    function isMember()  : bool { return $this->role === 'member';  }
+    function isAdmin()   { return $this->role === 'admin'; }
+    function isTrainer() { return $this->role === 'trainer'; }
+    function isMember()  { return $this->role === 'member'; }
 
-    function save(PDO $db) : void {
+    function save($db) {
       $stmt = $db->prepare('
         UPDATE User SET Name = ?, Username = ?, Photo = ?, Bio = ?, Specialization = ?, Certifications = ?
         WHERE UserId = ?
       ');
       $stmt->execute(array($this->name, $this->username, $this->photo, $this->bio,
-                      $this->specialization, $this->certifications, $this->id));
+                           $this->specialization, $this->certifications, $this->id));
     }
 
-    function updatePassword(PDO $db, string $newPassword) : void {
+    function updatePassword($db, $newPassword) {
       $stmt = $db->prepare('UPDATE User SET Password = ? WHERE UserId = ?');
       $stmt->execute(array(password_hash($newPassword, PASSWORD_DEFAULT), $this->id));
     }
@@ -67,10 +67,10 @@
     }
 
     static function getTrainers(PDO $db) : array {
-      $stmt = $db->prepare('
+      $stmt = $db->prepare("
         SELECT UserId, Username, Email, Name, Role, Photo, Bio, Specialization, Certifications
-        FROM User WHERE Role = \'trainer\'
-      ');
+        FROM User WHERE Role = 'trainer'
+      ");
       $stmt->execute();
       $trainers = array();
       while ($row = $stmt->fetch())
@@ -79,10 +79,10 @@
     }
 
     static function register(PDO $db, string $username, string $email, string $name, string $password) : bool {
-      $stmt = $db->prepare('
+      $stmt = $db->prepare("
         INSERT INTO User (Username, Email, Password, Name, Role)
-        VALUES (?, ?, ?, ?, \'member\')
-      ');
+        VALUES (?, ?, ?, ?, 'member')
+      ");
       try {
         $stmt->execute(array($username, $email, password_hash($password, PASSWORD_DEFAULT), $name));
         return true;
@@ -121,12 +121,12 @@
       return (int) $stmt->fetchColumn();
     }
 
-    static function updateRole(PDO $db, int $id, string $role) : void {
+    static function updateRole(PDO $db, int $id, string $role) {
       $stmt = $db->prepare('UPDATE User SET Role = ? WHERE UserId = ?');
       $stmt->execute(array($role, $id));
     }
 
-    static function delete(PDO $db, int $id) : void {
+    static function delete(PDO $db, int $id) {
       $stmt = $db->prepare('DELETE FROM User WHERE UserId = ?');
       $stmt->execute(array($id));
     }
@@ -145,7 +145,7 @@
       }
     }
 
-    static function fromRow(array $row) : User {
+    static function fromRow($row) {
       return new User(
         $row['UserId'],
         $row['Username'],

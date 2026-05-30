@@ -9,16 +9,16 @@
     public int $quantity;
 
     public function __construct(int $id, string $name, string $type, string $status, int $quantity) {
-      $this->id       = $id;
-      $this->name     = $name;
-      $this->type     = $type;
-      $this->status   = $status;
+      $this->id = $id;
+      $this->name = $name;
+      $this->type = $type;
+      $this->status = $status;
       $this->quantity = $quantity;
     }
 
-    function isAvailable() : bool { return $this->status === 'available'; }
+    function isAvailable() { return $this->status === 'available'; }
 
-    function save(PDO $db) : void {
+    function save($db) {
       $stmt = $db->prepare('
         UPDATE Equipment SET Name = ?, Type = ?, Status = ?, Quantity = ?
         WHERE EquipmentId = ?
@@ -43,17 +43,17 @@
       return $row ? self::fromRow($row) : null;
     }
 
-    static function create(PDO $db, string $name, string $type, string $status, int $quantity) : void {
+    static function create(PDO $db, string $name, string $type, string $status, int $quantity) {
       $stmt = $db->prepare('INSERT INTO Equipment (Name, Type, Status, Quantity) VALUES (?, ?, ?, ?)');
       $stmt->execute(array($name, $type, $status, $quantity));
     }
 
-    static function delete(PDO $db, int $id) : void {
+    static function delete(PDO $db, int $id) {
       $stmt = $db->prepare('DELETE FROM Equipment WHERE EquipmentId = ?');
       $stmt->execute(array($id));
     }
 
-    static function fromRow(array $row) : Equipment {
+    static function fromRow($row) {
       return new Equipment($row['EquipmentId'], $row['Name'], $row['Type'], $row['Status'], $row['Quantity']);
     }
   }

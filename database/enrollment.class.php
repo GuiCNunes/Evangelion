@@ -14,20 +14,18 @@
     public function __construct(int $id, int $memberId, int $classId, string $enrolledAt,
                                 ?string $className = null, ?string $classType = null,
                                 ?string $dayOfWeek = null, ?string $startTime = null) {
-      $this->id         = $id;
-      $this->memberId   = $memberId;
-      $this->classId    = $classId;
+      $this->id = $id;
+      $this->memberId = $memberId;
+      $this->classId = $classId;
       $this->enrolledAt = $enrolledAt;
-      $this->className  = $className;
-      $this->classType  = $classType;
-      $this->dayOfWeek  = $dayOfWeek;
-      $this->startTime  = $startTime;
+      $this->className = $className;
+      $this->classType = $classType;
+      $this->dayOfWeek = $dayOfWeek;
+      $this->startTime = $startTime;
     }
 
     static function enroll(PDO $db, int $memberId, int $classId) : bool {
-      $stmt = $db->prepare('
-        INSERT INTO Enrollment (MemberId, ClassId) VALUES (?, ?)
-      ');
+      $stmt = $db->prepare('INSERT INTO Enrollment (MemberId, ClassId) VALUES (?, ?)');
       try {
         $stmt->execute(array($memberId, $classId));
         return true;
@@ -36,7 +34,7 @@
       }
     }
 
-    static function cancel(PDO $db, int $memberId, int $classId) : void {
+    static function cancel(PDO $db, int $memberId, int $classId) {
       $stmt = $db->prepare('DELETE FROM Enrollment WHERE MemberId = ? AND ClassId = ?');
       $stmt->execute(array($memberId, $classId));
     }

@@ -16,15 +16,15 @@
                                 ?string $comment, string $createdAt,
                                 ?string $memberName = null, ?string $className = null,
                                 ?string $classType = null) {
-      $this->id         = $id;
-      $this->memberId   = $memberId;
-      $this->classId    = $classId;
-      $this->rating     = $rating;
-      $this->comment    = $comment;
-      $this->createdAt  = $createdAt;
+      $this->id = $id;
+      $this->memberId = $memberId;
+      $this->classId = $classId;
+      $this->rating = $rating;
+      $this->comment = $comment;
+      $this->createdAt = $createdAt;
       $this->memberName = $memberName;
-      $this->className  = $className;
-      $this->classType  = $classType;
+      $this->className = $className;
+      $this->classType = $classType;
     }
 
     static function submit(PDO $db, int $memberId, int $classId, int $rating, ?string $comment) : bool {

@@ -18,7 +18,7 @@
   if (!$user)
     die(header('Location: ../pages/login.php'));
 
-  $user->bio            = trim($_POST['bio']            ?? '');
+  $user->bio = trim($_POST['bio'] ?? '');
   $user->specialization = trim($_POST['specialization'] ?? '');
   $user->certifications = trim($_POST['certifications'] ?? '');
   $user->save($db);

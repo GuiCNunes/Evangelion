@@ -1,11 +1,10 @@
 <?php
-  declare(strict_types = 1);
 
   require_once(__DIR__ . '/../database/equipment.class.php');
 ?>
 
 <?php function drawEquipment(array $equipment, array $types, string $activeType) { ?>
-<main class="equipment page alt">
+<main class="equipment page-cards page alt">
   <div class="container">
 
     <h1 class="display">Our<br /><em>Equipment.</em></h1>
