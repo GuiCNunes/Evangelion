@@ -1,53 +1,47 @@
 <?php
-  declare(strict_types = 1);
-
   class Enrollment {
-    public int $id;
-    public int $memberId;
-    public int $classId;
-    public string $enrolledAt;
-    public ?string $className;
-    public ?string $classType;
-    public ?string $dayOfWeek;
-    public ?string $startTime;
+    public $id;
+    public $memberId;
+    public $classId;
+    public $enrolledAt;
+    public $className;
+    public $classType;
+    public $dayOfWeek;
+    public $startTime;
 
-    public function __construct(int $id, int $memberId, int $classId, string $enrolledAt,
-                                ?string $className = null, ?string $classType = null,
-                                ?string $dayOfWeek = null, ?string $startTime = null) {
-      $this->id         = $id;
-      $this->memberId   = $memberId;
-      $this->classId    = $classId;
+    public function __construct($id, $memberId, $classId, $enrolledAt, $className = null, $classType = null, $dayOfWeek = null, $startTime = null) {
+      $this->id = $id;
+      $this->memberId = $memberId;
+      $this->classId = $classId;
       $this->enrolledAt = $enrolledAt;
-      $this->className  = $className;
-      $this->classType  = $classType;
-      $this->dayOfWeek  = $dayOfWeek;
-      $this->startTime  = $startTime;
+      $this->className = $className;
+      $this->classType = $classType;
+      $this->dayOfWeek = $dayOfWeek;
+      $this->startTime = $startTime;
     }
 
-    static function enroll(PDO $db, int $memberId, int $classId) : bool {
-      $stmt = $db->prepare('
-        INSERT INTO Enrollment (MemberId, ClassId) VALUES (?, ?)
-      ');
+    static function enroll($db, $memberId, $classId) {
+      $stmt = $db->prepare('INSERT INTO Enrollment (MemberId, ClassId) VALUES (?, ?)');
       try {
-        $stmt->execute(array($memberId, $classId));
+        $stmt->execute([$memberId, $classId]);
         return true;
       } catch (PDOException $e) {
         return false;
       }
     }
 
-    static function cancel(PDO $db, int $memberId, int $classId) : void {
+    static function cancel($db, $memberId, $classId) {
       $stmt = $db->prepare('DELETE FROM Enrollment WHERE MemberId = ? AND ClassId = ?');
-      $stmt->execute(array($memberId, $classId));
+      $stmt->execute([$memberId, $classId]);
     }
 
-    static function isEnrolled(PDO $db, int $memberId, int $classId) : bool {
+    static function isEnrolled($db, $memberId, $classId) {
       $stmt = $db->prepare('SELECT 1 FROM Enrollment WHERE MemberId = ? AND ClassId = ?');
-      $stmt->execute(array($memberId, $classId));
+      $stmt->execute([$memberId, $classId]);
       return (bool) $stmt->fetch();
     }
 
-    static function getMemberEnrollments(PDO $db, int $memberId) : array {
+    static function getMemberEnrollments($db, $memberId) {
       $stmt = $db->prepare('
         SELECT e.EnrollmentId, e.MemberId, e.ClassId, e.EnrolledAt,
                fc.Name AS ClassName, fc.Type AS ClassType, fc.DayOfWeek, fc.StartTime
@@ -56,9 +50,9 @@
         WHERE e.MemberId = ?
         ORDER BY fc.DayOfWeek, fc.StartTime
       ');
-      $stmt->execute(array($memberId));
+      $stmt->execute([$memberId]);
 
-      $enrollments = array();
+      $enrollments = [];
       while ($row = $stmt->fetch())
         $enrollments[] = new Enrollment(
           $row['EnrollmentId'], $row['MemberId'], $row['ClassId'], $row['EnrolledAt'],
@@ -67,7 +61,7 @@
       return $enrollments;
     }
 
-    static function getClassRoster(PDO $db, int $classId) : array {
+    static function getClassRoster($db, $classId) {
       $stmt = $db->prepare('
         SELECT u.UserId, u.Name, u.Username, u.Email, e.EnrolledAt
         FROM Enrollment e
@@ -75,7 +69,7 @@
         WHERE e.ClassId = ?
         ORDER BY e.EnrolledAt
       ');
-      $stmt->execute(array($classId));
+      $stmt->execute([$classId]);
       return $stmt->fetchAll();
     }
   }
