@@ -156,4 +156,5 @@ function drawSchedule(
 
   </div>
 </main>
+<script src="../js/schedule.js"></script>
 <?php } ?>

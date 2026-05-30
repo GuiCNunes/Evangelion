@@ -88,5 +88,5 @@ function drawTrainers(array $trainers, array $specializations, string $activeSpe
 
   </div>
 </main>
-
+<script src="../js/trainers.js"></script>
 <?php } ?>
