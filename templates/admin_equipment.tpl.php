@@ -21,6 +21,7 @@
       <a href="admin_users.php" class="btn ghost sm">Users</a>
       <a href="admin_classes.php" class="btn ghost sm">Classes</a>
       <a href="admin_equipment.php" class="btn primary sm">Equipment</a>
+      <a href="admin_analytics.php" class="btn ghost sm">Analytics</a>
     </nav>
 
     <?php if ($editItem): ?>
