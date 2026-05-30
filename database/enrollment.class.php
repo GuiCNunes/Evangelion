@@ -67,6 +67,18 @@
       return $enrollments;
     }
 
+    static function countAll(PDO $db) : int {
+      $stmt = $db->prepare('SELECT COUNT(*) FROM Enrollment');
+      $stmt->execute();
+      return (int) $stmt->fetchColumn();
+    }
+
+    static function countActiveMembers(PDO $db) : int {
+      $stmt = $db->prepare('SELECT COUNT(DISTINCT MemberId) FROM Enrollment');
+      $stmt->execute();
+      return (int) $stmt->fetchColumn();
+    }
+
     static function getClassRoster(PDO $db, int $classId) : array {
       $stmt = $db->prepare('
         SELECT u.UserId, u.Name, u.Username, u.Email, e.EnrolledAt
