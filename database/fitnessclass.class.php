@@ -1,18 +1,22 @@
 <?php
-  class FitnessClass {
-    public $id;
-    public $name;
-    public $type;
-    public $trainerId;
-    public $trainerName;
-    public $capacity;
-    public $dayOfWeek;
-    public $startTime;
-    public $endTime;
-    public $description;
-    public $enrolled;
+  declare(strict_types = 1);
 
-    public function __construct($id, $name, $type, $trainerId, $trainerName, $capacity, $dayOfWeek, $startTime, $endTime, $description, $enrolled = 0) {
+  class FitnessClass {
+    public int $id;
+    public string $name;
+    public string $type;
+    public ?int $trainerId;
+    public ?string $trainerName;
+    public int $capacity;
+    public string $dayOfWeek;
+    public string $startTime;
+    public string $endTime;
+    public ?string $description;
+    public int $enrolled;
+
+    public function __construct(int $id, string $name, string $type, ?int $trainerId, ?string $trainerName,
+                                int $capacity, string $dayOfWeek, string $startTime, string $endTime,
+                                ?string $description, int $enrolled = 0) {
       $this->id = $id;
       $this->name = $name;
       $this->type = $type;
@@ -28,9 +32,9 @@
 
     function hasSpace() { return $this->enrolled < $this->capacity; }
 
-    static function getClasses($db, $type = null, $trainerId = null, $day = null) {
-      $where = [];
-      $params = [];
+    static function getClasses(PDO $db, ?string $type = null, ?int $trainerId = null, ?string $day = null) : array {
+      $where = array();
+      $params = array();
 
       if ($type) {
         $where[] = 'fc.Type = ?';
@@ -59,13 +63,13 @@
       $stmt = $db->prepare($sql);
       $stmt->execute($params);
 
-      $classes = [];
+      $classes = array();
       while ($row = $stmt->fetch())
         $classes[] = self::fromRow($row);
       return $classes;
     }
 
-    static function getClass($db, $id) {
+    static function getClass(PDO $db, int $id) : ?FitnessClass {
       $stmt = $db->prepare('
         SELECT fc.ClassId, fc.Name, fc.Type, fc.TrainerId, u.Name AS TrainerName,
                fc.Capacity, fc.DayOfWeek, fc.StartTime, fc.EndTime, fc.Description,
@@ -76,17 +80,18 @@
         WHERE fc.ClassId = ?
         GROUP BY fc.ClassId
       ');
-      $stmt->execute([$id]);
+      $stmt->execute(array($id));
       $row = $stmt->fetch();
       return $row ? self::fromRow($row) : null;
     }
 
-    static function create($db, $name, $type, $trainerId, $capacity, $dayOfWeek, $startTime, $endTime, $description) {
+    static function create(PDO $db, string $name, string $type, ?int $trainerId, int $capacity,
+                           string $dayOfWeek, string $startTime, string $endTime, ?string $description) {
       $stmt = $db->prepare('
         INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
       ');
-      $stmt->execute([$name, $type, $trainerId, $capacity, $dayOfWeek, $startTime, $endTime, $description]);
+      $stmt->execute(array($name, $type, $trainerId, $capacity, $dayOfWeek, $startTime, $endTime, $description));
     }
 
     function update($db) {
@@ -95,13 +100,13 @@
                DayOfWeek = ?, StartTime = ?, EndTime = ?, Description = ?
         WHERE ClassId = ?
       ');
-      $stmt->execute([$this->name, $this->type, $this->trainerId, $this->capacity,
-                      $this->dayOfWeek, $this->startTime, $this->endTime, $this->description, $this->id]);
+      $stmt->execute(array($this->name, $this->type, $this->trainerId, $this->capacity,
+                           $this->dayOfWeek, $this->startTime, $this->endTime, $this->description, $this->id));
     }
 
-    static function delete($db, $id) {
+    static function delete(PDO $db, int $id) {
       $stmt = $db->prepare('DELETE FROM FitnessClass WHERE ClassId = ?');
-      $stmt->execute([$id]);
+      $stmt->execute(array($id));
     }
 
     static function fromRow($row) {
