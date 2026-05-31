@@ -44,6 +44,7 @@
 
 .card.wide {
   width: 100%;
+  max-width: 100%;
 }
 .card > footer {
   padding: var(--space-5) var(--space-8);

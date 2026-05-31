@@ -22,3 +22,8 @@
 main.login {
   justify-content: center;
 }
+
+main.login .card {
+  max-width: 480px;
+  width: 100%;
+}
