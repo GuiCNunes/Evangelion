@@ -30,6 +30,7 @@
 - [x] Membership Plans — members can browse and select a plan (Basic, Intermediate, Premium).
 - [x] Admin Analytics Dashboard — most popular classes, equipment status, enrollment metrics.
 - [x] REST API — public JSON endpoints for classes, trainers and equipment.
+- [x] Contact & Feedback — contact form saves messages to the database; admins can view and manage them.
 
 ## Security
 
