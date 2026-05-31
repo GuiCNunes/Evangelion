@@ -107,11 +107,37 @@ html[theme="dark"] {
     --radius-lg:   1rem;
     --radius-full: 9999px;
 
-    --border-width: 1px;
+    --border-width:       1px;
+    --border-width-thick: 2px;
 
     --shadow-sm:     0 1px 3px rgba(0,0,0,0.08);
     --shadow-md:     0 4px 16px rgba(0,0,0,0.1);
     --shadow-lg:     0 10px 40px rgba(0,0,0,0.15);
+
+    --color-success-bg:    rgba(100, 180, 120, 0.12);
+    --color-error-bg:      rgba(217, 133, 122, 0.12);
+    --color-danger-bg:     rgba(217, 133, 122, 0.1);
+    --color-inverse-subtle: rgba(254, 252, 249, 0.5);
+    --color-inverse-faint:  rgba(254, 252, 249, 0.4);
+
+    --ls-tighter: -0.04em;
+    --ls-stars:    0.08em;
+
+    --padding-btn:      0.75rem 1.75rem;
+    --padding-btn-sm:   0.5rem 1.1rem;
+    --padding-btn-lg:   1rem 2.5rem;
+    --padding-btn-full: 0.875rem;
+    --padding-input:    0.75rem 1rem;
+    --padding-message:  0.65rem 1rem;
+
+    --size-photo:    2.5rem;
+    --size-photo-sm: 2rem;
+    --size-photo-lg: 4.5rem;
+    --size-planicon:   1.2rem;
+    --fs-planicon:     0.55rem;
+    --height-textarea: 7rem;
+    --blur-nav:        12px;
+    --filter-label-width: 3.5rem;
     --shadow-accent: 0 0 30px var(--color-accent-glow);
 
     --transition-fast:   150ms ease;
