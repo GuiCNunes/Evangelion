@@ -74,7 +74,6 @@ CREATE TABLE ContactMessage (
     Subject     TEXT NOT NULL,
     Message     TEXT NOT NULL,
     Status      TEXT NOT NULL DEFAULT 'unread',
-    AdminNote   TEXT,
     CreatedAt   DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -84,11 +83,9 @@ CREATE INDEX IFK_EnrollmentClassId     ON Enrollment (ClassId);
 CREATE INDEX IFK_ReviewMemberId        ON Review (MemberId);
 CREATE INDEX IFK_ReviewClassId         ON Review (ClassId);
 
--- Admin
 INSERT INTO User (Username, Email, Password, Name, Role)
     VALUES ('admin', 'admin@evangelion.pt', '$2y$10$B2uQhIFPOVGpiZsqfWFP9.Dpiw5UTSAbl2flLfp3qRR6vZ1URoU5m', 'Admin', 'admin');
 
--- Trainers (UserId 2-5)
 INSERT INTO User (Username, Email, Password, Name, Role, Bio, Specialization, Certifications)
     VALUES ('guilherme.nunes', 'guilherme.nunes@evangelion.pt', '$2y$10$B2uQhIFPOVGpiZsqfWFP9.Dpiw5UTSAbl2flLfp3qRR6vZ1URoU5m', 'Guilherme Nunes', 'trainer',
             'Black belt in Brazilian Jiu-Jitsu with over 10 years of competition experience. Passionate about teaching ground control and submission technique to all levels.', 'BJJ, Grappling', 'IBJJF Certified');
@@ -105,7 +102,6 @@ INSERT INTO User (Username, Email, Password, Name, Role, Bio, Specialization, Ce
     VALUES ('henrique.oliveira', 'henrique.oliveira@evangelion.pt', '$2y$10$B2uQhIFPOVGpiZsqfWFP9.Dpiw5UTSAbl2flLfp3qRR6vZ1URoU5m', 'Henrique Oliveira', 'trainer',
             'Former amateur boxer with 8 years of coaching experience. Focuses on technique, footwork, and building the kind of conditioning that actually holds up in a fight.', 'Boxing, Conditioning', 'AIBA Certified Coach');
 
--- Members — famous players (UserId 6-12)
 INSERT INTO User (Username, Email, Password, Name, Role)
     VALUES ('cr7', 'cristiano.ronaldo@evangelion.pt', '$2y$10$B2uQhIFPOVGpiZsqfWFP9.Dpiw5UTSAbl2flLfp3qRR6vZ1URoU5m', 'Cristiano Ronaldo', 'member');
 
@@ -127,8 +123,6 @@ INSERT INTO User (Username, Email, Password, Name, Role)
 INSERT INTO User (Username, Email, Password, Name, Role)
     VALUES ('salah11', 'mohamed.salah@evangelion.pt', '$2y$10$B2uQhIFPOVGpiZsqfWFP9.Dpiw5UTSAbl2flLfp3qRR6vZ1URoU5m', 'Mohamed Salah', 'member');
 
--- Classes
--- BJJ (Guilherme Nunes = UserId 2)
 INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
     VALUES ('BJJ Fundamentals', 'BJJ', 2, 16, 'Monday', '19:00', '20:30', 'Takedowns, guard passing, and basic submissions. All levels welcome.');
 INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
@@ -136,7 +130,6 @@ INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime,
 INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
     VALUES ('BJJ Competition Prep', 'BJJ', 2, 12, 'Friday', '19:00', '20:30', 'Focused drilling and live rounds for competitors.');
 
--- Yoga (Carlos Costa = UserId 3)
 INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
     VALUES ('Morning Flow', 'Yoga', 3, 18, 'Tuesday', '08:00', '09:00', 'Start your day with a full-body Vinyasa flow. All levels.');
 INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
@@ -144,7 +137,6 @@ INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime,
 INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
     VALUES ('Weekend Yoga', 'Yoga', 3, 20, 'Saturday', '10:00', '11:15', 'Longer session mixing Hatha and Yin styles. Bring a mat.');
 
--- Strength (André Restivo = UserId 4)
 INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
     VALUES ('Strength Basics', 'Strength', 4, 14, 'Monday', '07:00', '08:00', 'Squat, bench, deadlift — the three lifts that matter. Form first.');
 INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
@@ -152,7 +144,6 @@ INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime,
 INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
     VALUES ('Friday Heavy', 'Strength', 4, 14, 'Friday', '07:00', '08:00', 'Max effort day. Come ready to lift something heavy.');
 
--- Boxing (Henrique Oliveira = UserId 5)
 INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
     VALUES ('Boxing Intro', 'Boxing', 5, 16, 'Tuesday', '18:00', '19:00', 'Stance, footwork, jab-cross. Never put on gloves before? This is for you.');
 INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
@@ -160,7 +151,6 @@ INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime,
 INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
     VALUES ('Sparring Session', 'Boxing', 5, 10, 'Saturday', '11:00', '12:30', 'Controlled sparring with coaching. Intermediate and above only.');
 
--- Equipment
 INSERT INTO Equipment (Name, Type, Status, Quantity) VALUES ('Barbell', 'Strength', 'available', 8);
 INSERT INTO Equipment (Name, Type, Status, Quantity) VALUES ('Power Rack', 'Strength', 'available', 4);
 INSERT INTO Equipment (Name, Type, Status, Quantity) VALUES ('Heavy Bag', 'Boxing', 'available', 6);
@@ -170,38 +160,30 @@ INSERT INTO Equipment (Name, Type, Status, Quantity) VALUES ('BJJ Mat', 'BJJ', '
 INSERT INTO Equipment (Name, Type, Status, Quantity) VALUES ('Grappling Dummy', 'BJJ', 'maintenance', 2);
 INSERT INTO Equipment (Name, Type, Status, Quantity) VALUES ('Foam Roller', 'Recovery', 'available', 10);
 
--- Enrollments
--- Cristiano Ronaldo (6): BJJ Fundamentals(1), Boxing Intro(10), Strength Basics(7)
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (6, 1);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (6, 10);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (6, 7);
 
--- Messi (7): Yoga Morning Flow(4), BJJ Fundamentals(1), Evening Restore(5)
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (7, 4);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (7, 1);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (7, 5);
 
--- Neymar (8): Boxing Intro(10), Bag Work(11), BJJ Open Mat(2)
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (8, 10);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (8, 11);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (8, 2);
 
--- Mbappé (9): Strength Basics(7), Power Hour(8), Boxing Intro(10)
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (9, 7);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (9, 8);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (9, 10);
 
--- Haaland (10): Strength Basics(7), Friday Heavy(9), Power Hour(8)
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (10, 7);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (10, 9);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (10, 8);
 
--- Zlatan (11): Boxing Intro(10), Sparring(12), Bag Work(11)
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (11, 10);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (11, 12);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (11, 11);
 
--- Salah (12): Morning Flow(4), Weekend Yoga(6), Evening Restore(5)
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (12, 4);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (12, 6);
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (12, 5);
@@ -211,7 +193,6 @@ INSERT INTO User (Username, Email, Password, Name, Role)
 
 INSERT INTO Enrollment (MemberId, ClassId) VALUES (13, 1);
 
--- Reviews
 INSERT INTO Review (MemberId, ClassId, Rating, Comment) VALUES (13, 1, 1, 'estou cansado');
 INSERT INTO Review (MemberId, ClassId, Rating, Comment) VALUES (6, 1, 5, 'melhor aula de bjj que ja tive. o guilherme sabe mesmo o que faz, aprendi mais nesta hora e meia do que em meses noutros sitios. o frango la em baixo depois da aula e literalmente perfeito');
 INSERT INTO Review (MemberId, ClassId, Rating, Comment) VALUES (6, 10, 3, 'a aula e boa mas vim aqui a pensar que havia um campo de futebol em algum lado. nao ha. 3 estrelas');
