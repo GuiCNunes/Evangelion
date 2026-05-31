@@ -12,8 +12,7 @@
     public ?string $startTime;
 
     public function __construct(int $id, int $memberId, int $classId, string $enrolledAt,
-                                ?string $className = null, ?string $classType = null,
-                                ?string $dayOfWeek = null, ?string $startTime = null) {
+      ?string $className = null, ?string $classType = null, ?string $dayOfWeek = null, ?string $startTime = null) {
       $this->id = $id;
       $this->memberId = $memberId;
       $this->classId = $classId;

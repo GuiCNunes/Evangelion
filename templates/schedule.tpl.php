@@ -6,8 +6,8 @@
 <?php
 function scheduleUrl(string $day, string $type, int $trainer): string {
   $params = [];
-  if ($day)     $params['day']     = $day;
-  if ($type)    $params['type']    = $type;
+  if ($day) $params['day'] = $day;
+  if ($type) $params['type'] = $type;
   if ($trainer) $params['trainer'] = $trainer;
   $qs = http_build_query($params);
   return 'schedule.php' . ($qs ? '?' . $qs : '');
@@ -23,7 +23,7 @@ function drawSchedule(
   array $trainersMap,
   ?Session $session = null
 ) {
-  $days  = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  $days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   $byDay = array_fill_keys($days, array());
   foreach ($classes as $class)
     $byDay[$class->dayOfWeek][] = $class;
@@ -109,7 +109,7 @@ function drawSchedule(
           <ul class="list">
             <?php foreach ($byDay[$day] as $class):
               $enrolled = isset($enrolledIds[$class->id]);
-              $full     = !$class->hasSpace();
+              $full = !$class->hasSpace();
             ?>
             <li class="item">
               <span class="time">

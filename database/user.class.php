@@ -14,8 +14,7 @@
     public ?string $plan;
 
     public function __construct(int $id, string $username, string $email, string $name, string $role,
-                                ?string $photo, ?string $bio, ?string $specialization, ?string $certifications,
-                                ?string $plan = null) {
+      ?string $photo, ?string $bio, ?string $specialization, ?string $certifications, ?string $plan = null) {
       $this->id = $id;
       $this->username = $username;
       $this->email = $email;
@@ -134,8 +133,8 @@
       $stmt->execute(array($id));
     }
 
-    static function createWithRole(PDO $db, string $username, string $email, string $name,
-                                   string $password, string $role) : bool {
+    static function createWithRole(PDO $db, string $username, string $email,
+      string $name, string $password, string $role) : bool {
       $stmt = $db->prepare('
         INSERT INTO User (Username, Email, Password, Name, Role)
         VALUES (?, ?, ?, ?, ?)

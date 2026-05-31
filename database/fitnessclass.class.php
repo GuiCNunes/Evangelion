@@ -15,8 +15,7 @@
     public int $enrolled;
 
     public function __construct(int $id, string $name, string $type, ?int $trainerId, ?string $trainerName,
-                                int $capacity, string $dayOfWeek, string $startTime, string $endTime,
-                                ?string $description, int $enrolled = 0) {
+      int $capacity, string $dayOfWeek, string $startTime, string $endTime, ?string $description, int $enrolled = 0) {
       $this->id = $id;
       $this->name = $name;
       $this->type = $type;
@@ -85,8 +84,8 @@
       return $row ? self::fromRow($row) : null;
     }
 
-    static function create(PDO $db, string $name, string $type, ?int $trainerId, int $capacity,
-                           string $dayOfWeek, string $startTime, string $endTime, ?string $description) {
+    static function create(PDO $db, string $name, string $type, ?int $trainerId,
+      int $capacity, string $dayOfWeek, string $startTime, string $endTime, ?string $description) {
       $stmt = $db->prepare('
         INSERT INTO FitnessClass (Name, Type, TrainerId, Capacity, DayOfWeek, StartTime, EndTime, Description)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
