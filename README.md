@@ -35,9 +35,9 @@
 ## Security
 
 - SQL injection protected via PDO prepared statements.
-- XSS mitigated via `htmlspecialchars` on all output.
+- XSS stopped via `htmlspecialchars` on all output.
 - CSRF protection on all forms via token validation.
-- Passwords hashed with `password_hash` (bcrypt).
+- Passwords hashed with `password_hash`.
 
 ## Running
 
