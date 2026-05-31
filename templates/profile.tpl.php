@@ -187,7 +187,7 @@
       <span>membership</span>
       <h2>your plan</h2>
     </header>
-    <?php drawPlanGrid(); ?>
+    <?php drawPlanGrid($user->plan, $session); ?>
   </section>
   <?php endif; ?>
 
