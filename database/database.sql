@@ -14,7 +14,8 @@ CREATE TABLE User (
     Photo     TEXT,
     Bio       TEXT,
     Specialization TEXT,
-    Certifications TEXT
+    Certifications TEXT,
+    Plan      TEXT DEFAULT NULL
 );
 
 CREATE TABLE FitnessClass (
