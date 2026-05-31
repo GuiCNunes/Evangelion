@@ -9,8 +9,8 @@
   require_once(__DIR__ . '/../database/connection.db.php');
   require_once(__DIR__ . '/../database/contactmessage.class.php');
 
-  $name    = trim($_POST['name']    ?? '');
-  $email   = trim($_POST['email']   ?? '');
+  $name = trim($_POST['name'] ?? '');
+  $email = trim($_POST['email'] ?? '');
   $subject = trim($_POST['subject'] ?? '');
   $message = trim($_POST['message'] ?? '');
 

@@ -13,16 +13,16 @@
   require_once(__DIR__ . '/../database/contactmessage.class.php');
 
   $messageId = (int) ($_POST['message_id'] ?? 0);
-  $status    = $_POST['status'] ?? '';
+  $status = $_POST['status'] ?? '';
 
-  if (!$messageId || !in_array($status, ['unread', 'read', 'replied'])) {
+  if (!$messageId || !in_array($status, array('unread', 'read', 'replied'))) {
     $session->addMessage('error', 'Invalid request.');
     header('Location: ../pages/admin_messages.php');
     exit;
   }
 
   $db = getDatabaseConnection();
-  ContactMessage::updateStatus($db, $messageId, $status, null);
+  ContactMessage::updateStatus($db, $messageId, $status);
 
   $session->addMessage('success', 'Message updated.');
   header('Location: ../pages/admin_messages.php');
