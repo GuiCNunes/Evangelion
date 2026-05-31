@@ -13,7 +13,7 @@
   require_once(__DIR__ . '/../templates/main.tpl.php');
   require_once(__DIR__ . '/../templates/admin_users.tpl.php');
 
-  $db    = getDatabaseConnection();
+  $db = getDatabaseConnection();
   $users = User::getAll($db);
 
   drawHeader($session, 'admin');

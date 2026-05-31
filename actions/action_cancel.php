@@ -12,7 +12,7 @@
   require_once(__DIR__ . '/../database/connection.db.php');
   require_once(__DIR__ . '/../database/enrollment.class.php');
 
-  $db      = getDatabaseConnection();
+  $db = getDatabaseConnection();
   $classId = (int) ($_POST['class_id'] ?? 0);
 
   if ($classId > 0) {

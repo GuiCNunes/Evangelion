@@ -6,9 +6,9 @@
 
   $db = getDatabaseConnection();
 
-  $type      = $_GET['type']    ?? null;
-  $trainer   = isset($_GET['trainer']) ? (int) $_GET['trainer'] : null;
-  $day       = $_GET['day']     ?? null;
+  $type = $_GET['type'] ?? null;
+  $trainer = isset($_GET['trainer']) ? (int) $_GET['trainer'] : null;
+  $day = $_GET['day'] ?? null;
 
   $classes = FitnessClass::getClasses($db, $type, $trainer, $day);
 

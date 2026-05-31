@@ -12,9 +12,9 @@
   require_once(__DIR__ . '/../database/connection.db.php');
   require_once(__DIR__ . '/../database/fitnessclass.class.php');
 
-  $db     = getDatabaseConnection();
+  $db = getDatabaseConnection();
   $action = $_POST['_action'] ?? '';
-  $days   = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday');
+  $days = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday');
 
   if ($action === 'create') {
     $name = trim($_POST['name'] ?? '');

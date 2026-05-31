@@ -12,9 +12,9 @@
   require_once(__DIR__ . '/../database/connection.db.php');
   require_once(__DIR__ . '/../database/user.class.php');
 
-  $db      = getDatabaseConnection();
+  $db = getDatabaseConnection();
   $current = $_POST['current_password'] ?? '';
-  $new     = $_POST['new_password']     ?? '';
+  $new = $_POST['new_password'] ?? '';
   $confirm = $_POST['confirm_password'] ?? '';
 
   if ($new !== $confirm) {
