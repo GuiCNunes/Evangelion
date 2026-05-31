@@ -17,8 +17,8 @@
 
   $allTrainers = User::getTrainers($db);
 
-  $specializations  = array();
-  $trainerClasses   = array();
+  $specializations = array();
+  $trainerClasses = array();
   foreach ($allTrainers as $trainer) {
     $classes = FitnessClass::getClasses($db, null, $trainer->id);
     $trainerClasses[$trainer->id] = $classes;

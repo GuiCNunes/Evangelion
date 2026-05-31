@@ -13,9 +13,8 @@
     public ?string $classType;
 
     public function __construct(int $id, int $memberId, int $classId, int $rating,
-                                ?string $comment, string $createdAt,
-                                ?string $memberName = null, ?string $className = null,
-                                ?string $classType = null) {
+      ?string $comment, string $createdAt, ?string $memberName = null,
+      ?string $className = null, ?string $classType = null) {
       $this->id = $id;
       $this->memberId = $memberId;
       $this->classId = $classId;
@@ -49,14 +48,10 @@
       ';
       if ($classType !== null) {
         $sql .= ' WHERE fc.Type = ?';
-        $sql .= ' ORDER BY r.CreatedAt DESC';
-        $stmt = $db->prepare($sql);
-        $stmt->execute(array($classType));
-      } else {
-        $sql .= ' ORDER BY r.CreatedAt DESC';
-        $stmt = $db->prepare($sql);
-        $stmt->execute();
       }
+      $sql .= ' ORDER BY r.CreatedAt DESC';
+      $stmt = $db->prepare($sql);
+      $stmt->execute($classType !== null ? array($classType) : array());
 
       $reviews = array();
       while ($row = $stmt->fetch())
@@ -77,26 +72,6 @@
       ');
       $stmt->execute();
       return array_column($stmt->fetchAll(), 'Type');
-    }
-
-    static function getClassReviews(PDO $db, int $classId) : array {
-      $stmt = $db->prepare('
-        SELECT r.ReviewId, r.MemberId, r.ClassId, r.Rating, r.Comment, r.CreatedAt,
-               u.Name AS MemberName
-        FROM Review r
-        JOIN User u ON r.MemberId = u.UserId
-        WHERE r.ClassId = ?
-        ORDER BY r.CreatedAt DESC
-      ');
-      $stmt->execute(array($classId));
-
-      $reviews = array();
-      while ($row = $stmt->fetch())
-        $reviews[] = new Review(
-          $row['ReviewId'], $row['MemberId'], $row['ClassId'],
-          $row['Rating'], $row['Comment'], $row['CreatedAt'], $row['MemberName']
-        );
-      return $reviews;
     }
 
     static function getAverageRating(PDO $db, int $classId) : ?float {
