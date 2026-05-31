@@ -14,7 +14,7 @@
 
   $db = getDatabaseConnection();
   $messages = ContactMessage::getAll($db);
-  $unreadCount = ContactMessage::countUnread($db);
+  $unreadCount = count(array_filter($messages, fn($m) => $m->status === 'unread'));
 
   drawHeader($session, 'admin');
   drawAdminMessages($messages, $unreadCount, $session);
