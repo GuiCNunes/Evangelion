@@ -89,7 +89,7 @@
             <div class="card" id="schedule">
               <header>Today's classes</header>
               <?php if (empty($classes)): ?>
-                <p style="padding: 1rem; color: var(--color-muted, #888);">No classes scheduled today.</p>
+                <p class="empty-schedule">No classes scheduled today.</p>
               <?php else: ?>
                 <ul>
                   <?php foreach ($classes as $class): ?>
@@ -104,7 +104,7 @@
                 </ul>
               <?php endif; ?>
               <footer>
-                <a href="schedule.php" class="btn ghost sm" style="width: 100%;">View Full Schedule</a>
+                <a href="schedule.php" class="btn ghost sm">View Full Schedule</a>
               </footer>
             </div>
           </div>
@@ -167,7 +167,7 @@
             <h2>ready to<br />start?</h2>
             <p>Join hundreds of members training smarter.</p>
           </div>
-          <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+          <div class="actions">
             <a href="register.php" class="btn lg ghost inverse">Create Account</a>
             <a href="login.php" class="btn lg inverse">Log In</a>
           </div>

@@ -13,12 +13,12 @@
 
   $db = getDatabaseConnection();
 
-  $activeDay     = trim($_GET['day']     ?? '');
-  $activeType    = trim($_GET['type']    ?? '');
+  $activeDay = trim($_GET['day'] ?? '');
+  $activeType = trim($_GET['type'] ?? '');
   $activeTrainer = (int) ($_GET['trainer'] ?? 0);
 
-  $allClasses  = FitnessClass::getClasses($db);
-  $types       = [];
+  $allClasses = FitnessClass::getClasses($db);
+  $types = [];
   $trainersMap = [];
   foreach ($allClasses as $c) {
     $types[$c->type] = true;
@@ -30,9 +30,9 @@
 
   $classes = FitnessClass::getClasses(
     $db,
-    $activeType    ?: null,
+    $activeType ?: null,
     $activeTrainer > 0 ? $activeTrainer : null,
-    $activeDay     ?: null
+    $activeDay ?: null
   );
 
   $enrolledIds = array();

@@ -9,11 +9,11 @@
 
   $session->validateCsrf($_POST['csrf'] ?? '');
 
-  $name     = trim($_POST['name']);
+  $name = trim($_POST['name']);
   $username = trim($_POST['username']);
-  $email    = trim($_POST['email']);
+  $email = trim($_POST['email']);
   $password = $_POST['password'];
-  $confirm  = $_POST['confirm_password'];
+  $confirm = $_POST['confirm_password'];
 
   if ($password !== $confirm) {
     $session->addMessage('error', 'Passwords do not match.');

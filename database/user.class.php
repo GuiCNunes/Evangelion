@@ -11,9 +11,11 @@
     public ?string $bio;
     public ?string $specialization;
     public ?string $certifications;
+    public ?string $plan;
 
     public function __construct(int $id, string $username, string $email, string $name, string $role,
-                                ?string $photo, ?string $bio, ?string $specialization, ?string $certifications) {
+                                ?string $photo, ?string $bio, ?string $specialization, ?string $certifications,
+                                ?string $plan = null) {
       $this->id = $id;
       $this->username = $username;
       $this->email = $email;
@@ -23,6 +25,7 @@
       $this->bio = $bio;
       $this->specialization = $specialization;
       $this->certifications = $certifications;
+      $this->plan = $plan;
     }
 
     function isAdmin()   { return $this->role === 'admin'; }
@@ -45,7 +48,7 @@
 
     static function getUserWithPassword(PDO $db, string $email, string $password) : ?User {
       $stmt = $db->prepare('
-        SELECT UserId, Username, Email, Name, Role, Photo, Bio, Specialization, Certifications, Password
+        SELECT UserId, Username, Email, Name, Role, Photo, Bio, Specialization, Certifications, Plan, Password
         FROM User WHERE lower(Email) = ?
       ');
       $stmt->execute(array(strtolower($email)));
@@ -58,7 +61,7 @@
 
     static function getUser(PDO $db, int $id) : ?User {
       $stmt = $db->prepare('
-        SELECT UserId, Username, Email, Name, Role, Photo, Bio, Specialization, Certifications
+        SELECT UserId, Username, Email, Name, Role, Photo, Bio, Specialization, Certifications, Plan
         FROM User WHERE UserId = ?
       ');
       $stmt->execute(array($id));
@@ -68,7 +71,7 @@
 
     static function getTrainers(PDO $db) : array {
       $stmt = $db->prepare("
-        SELECT UserId, Username, Email, Name, Role, Photo, Bio, Specialization, Certifications
+        SELECT UserId, Username, Email, Name, Role, Photo, Bio, Specialization, Certifications, Plan
         FROM User WHERE Role = 'trainer'
       ");
       $stmt->execute();
@@ -105,7 +108,7 @@
 
     static function getAll(PDO $db) : array {
       $stmt = $db->prepare('
-        SELECT UserId, Username, Email, Name, Role, Photo, Bio, Specialization, Certifications
+        SELECT UserId, Username, Email, Name, Role, Photo, Bio, Specialization, Certifications, Plan
         FROM User ORDER BY Role, Name
       ');
       $stmt->execute();
@@ -155,7 +158,8 @@
         $row['Photo'] ?? null,
         $row['Bio'] ?? null,
         $row['Specialization'] ?? null,
-        $row['Certifications'] ?? null
+        $row['Certifications'] ?? null,
+        $row['Plan'] ?? null
       );
     }
   }

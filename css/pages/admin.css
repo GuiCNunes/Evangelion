@@ -166,6 +166,6 @@ form.inline {
 
 .btn.ghost.danger:hover {
   color: var(--color-red-dim);
-  background-color: rgba(217, 133, 122, 0.1);
+  background-color: var(--color-danger-bg);
   border-color: var(--color-red-dim);
 }

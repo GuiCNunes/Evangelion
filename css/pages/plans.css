@@ -86,8 +86,8 @@
 
 .card.inverse .planprice { color: var(--color-text-inverse); }
 .card.inverse .planprice > .currency,
-.card.inverse .planprice > .period { color: rgba(254, 252, 249, 0.5); }
-.card.inverse .planfeature.muted { color: rgba(254, 252, 249, 0.4); }
+.card.inverse .planprice > .period { color: var(--color-inverse-subtle); }
+.card.inverse .planfeature.muted { color: var(--color-inverse-faint); }
 
 .planfeatures {
   display: flex;
@@ -106,13 +106,13 @@
 
 .planicon {
   flex-shrink: 0;
-  width: 1.2rem;
-  height: 1.2rem;
+  width: var(--size-planicon);
+  height: var(--size-planicon);
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.55rem;
+  font-size: var(--fs-planicon);
   font-weight: var(--fw-black);
   margin-top: 0.1rem;
 }

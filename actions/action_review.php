@@ -15,11 +15,11 @@
   require_once(__DIR__ . '/../database/review.class.php');
   require_once(__DIR__ . '/../database/enrollment.class.php');
 
-  $db       = getDatabaseConnection();
+  $db = getDatabaseConnection();
   $memberId = $session->getId();
-  $classId  = (int) ($_POST['class_id'] ?? 0);
-  $rating   = (int) ($_POST['rating']   ?? 0);
-  $comment  = trim($_POST['comment'] ?? '');
+  $classId = (int) ($_POST['class_id'] ?? 0);
+  $rating = (int) ($_POST['rating'] ?? 0);
+  $comment = trim($_POST['comment'] ?? '');
 
   if ($classId <= 0 || $rating < 1 || $rating > 5) {
     $session->addMessage('error', 'Invalid submission. Please fill in all required fields.');

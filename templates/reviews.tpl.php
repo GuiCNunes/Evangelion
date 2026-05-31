@@ -56,7 +56,7 @@ function drawReviews(
               <?php if ($review->comment): ?>
                 "<?= htmlspecialchars($review->comment) ?>"
               <?php else: ?>
-                <em style="color: var(--color-text-muted)">No comment left.</em>
+                <em class="muted">No comment left.</em>
               <?php endif; ?>
             </blockquote>
 
@@ -81,10 +81,8 @@ function drawReviews(
             <span>share your experience</span>
             <h1>leave a review</h1>
           </header>
-          <div class="content" style="text-align:center; padding-block: var(--space-10);">
-            <p style="color:var(--color-text-secondary); margin-bottom:var(--space-6);">
-              You need to be logged in to leave a review.
-            </p>
+          <div class="content centered">
+            <p>You need to be logged in to leave a review.</p>
             <a href="login.php" class="btn primary">Log In</a>
           </div>
         </div>
@@ -96,10 +94,8 @@ function drawReviews(
             <span>share your experience</span>
             <h1>leave a review</h1>
           </header>
-          <div class="content" style="text-align:center; padding-block: var(--space-10);">
-            <p style="color:var(--color-text-secondary);">
-              You have already reviewed all your enrolled classes, or you are not enrolled in any class yet.
-            </p>
+          <div class="content centered">
+            <p>You have already reviewed all your enrolled classes, or you are not enrolled in any class yet.</p>
           </div>
         </div>
 
@@ -141,7 +137,7 @@ function drawReviews(
                 </select>
               </div>
               <div class="form">
-                <label for="comment">Comment <span style="color:var(--color-text-muted); text-transform:none; font-weight:400">(optional)</span></label>
+                <label for="comment">Comment <span class="optional">(optional)</span></label>
                 <textarea id="comment" name="comment" placeholder="Share your experience..."></textarea>
               </div>
               <button type="submit" class="btn primary full">Submit Review</button>

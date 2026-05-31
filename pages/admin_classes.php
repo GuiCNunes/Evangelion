@@ -14,9 +14,9 @@
   require_once(__DIR__ . '/../templates/main.tpl.php');
   require_once(__DIR__ . '/../templates/admin_classes.tpl.php');
 
-  $db        = getDatabaseConnection();
-  $classes   = FitnessClass::getClasses($db);
-  $trainers  = User::getTrainers($db);
+  $db = getDatabaseConnection();
+  $classes = FitnessClass::getClasses($db);
+  $trainers = User::getTrainers($db);
   $editClass = null;
 
   if (isset($_GET['edit']))

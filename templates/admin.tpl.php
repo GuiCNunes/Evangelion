@@ -16,6 +16,7 @@
     <?php endforeach; endif; ?>
 
     <nav class="subnav">
+      <a href="admin.php" class="btn primary sm">Dashboard</a>
       <a href="admin_users.php" class="btn ghost sm">Users</a>
       <a href="admin_classes.php" class="btn ghost sm">Classes</a>
       <a href="admin_equipment.php" class="btn ghost sm">Equipment</a>

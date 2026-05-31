@@ -13,9 +13,9 @@
   require_once(__DIR__ . '/../templates/main.tpl.php');
   require_once(__DIR__ . '/../templates/admin_equipment.tpl.php');
 
-  $db        = getDatabaseConnection();
+  $db = getDatabaseConnection();
   $equipment = Equipment::getAll($db);
-  $editItem  = null;
+  $editItem = null;
 
   if (isset($_GET['edit']))
     $editItem = Equipment::getEquipment($db, (int) $_GET['edit']);

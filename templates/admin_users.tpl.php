@@ -30,7 +30,7 @@
       </header>
       <div class="content">
         <?php if (empty($users)): ?>
-          <p style="color: var(--color-text-secondary);">No users found.</p>
+          <p class="muted">No users found.</p>
         <?php else: ?>
           <div class="tablescroll"><div class="admintable usertable">
             <div class="row head">

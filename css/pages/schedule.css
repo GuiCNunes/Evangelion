@@ -18,7 +18,7 @@
   text-transform: uppercase;
   color: var(--color-text-muted);
   white-space: nowrap;
-  min-width: 3.5rem;
+  min-width: var(--filter-label-width);
 }
 
 .schedule .filterrows > div > .filters {

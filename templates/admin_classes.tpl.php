@@ -38,18 +38,18 @@
           <input type="hidden" name="_action" value="update">
           <input type="hidden" name="class_id" value="<?=$editClass->id?>">
           <div class="form">
-            <label for="ec_name">Class Name</label>
-            <input type="text" id="ec_name" name="name" required
+            <label>Class Name</label>
+            <input type="text" name="name" required
                    value="<?= htmlspecialchars($editClass->name) ?>" />
           </div>
           <div class="form">
-            <label for="ec_type">Type</label>
-            <input type="text" id="ec_type" name="type" required
+            <label>Type</label>
+            <input type="text" name="type" required
                    value="<?= htmlspecialchars($editClass->type) ?>" placeholder="e.g. Yoga, HIIT" />
           </div>
           <div class="form">
-            <label for="ec_trainer">Trainer</label>
-            <select id="ec_trainer" name="trainer_id">
+            <label>Trainer</label>
+            <select name="trainer_id">
               <option value="">No trainer</option>
               <?php foreach ($trainers as $t): ?>
                 <option value="<?=$t->id?>" <?= $editClass->trainerId === $t->id ? 'selected' : '' ?>>
@@ -59,8 +59,8 @@
             </select>
           </div>
           <div class="form">
-            <label for="ec_day">Day of Week</label>
-            <select id="ec_day" name="day_of_week" required>
+            <label>Day of Week</label>
+            <select name="day_of_week" required>
               <?php foreach ($days as $d): ?>
                 <option value="<?=$d?>" <?= $editClass->dayOfWeek === $d ? 'selected' : '' ?>><?=$d?></option>
               <?php endforeach; ?>
@@ -68,28 +68,26 @@
           </div>
           <div class="formrow">
             <div class="form">
-              <label for="ec_start">Start Time</label>
-              <input type="time" id="ec_start" name="start_time" required
+              <label>Start Time</label>
+              <input type="time" name="start_time" required
                      value="<?= htmlspecialchars($editClass->startTime) ?>" />
             </div>
             <div class="form">
-              <label for="ec_end">End Time</label>
-              <input type="time" id="ec_end" name="end_time" required
+              <label>End Time</label>
+              <input type="time" name="end_time" required
                      value="<?= htmlspecialchars($editClass->endTime) ?>" />
             </div>
             <div class="form">
-              <label for="ec_cap">Capacity</label>
-              <input type="number" id="ec_cap" name="capacity" required min="1"
+              <label>Capacity</label>
+              <input type="number" name="capacity" required min="1"
                      value="<?=$editClass->capacity?>" />
             </div>
           </div>
           <div class="form">
-            <label for="ec_desc">Description
-              <span style="color:var(--color-text-muted); font-weight:400; text-transform:none">(optional)</span>
-            </label>
-            <textarea id="ec_desc" name="description"><?= htmlspecialchars($editClass->description ?? '') ?></textarea>
+            <label>Description <span class="optional">(optional)</span></label>
+            <textarea name="description"><?= htmlspecialchars($editClass->description ?? '') ?></textarea>
           </div>
-          <div style="display:flex; gap:var(--space-3)">
+          <div class="form-actions">
             <button type="submit" class="btn primary">Save Changes</button>
             <a href="admin_classes.php" class="btn ghost">Cancel</a>
           </div>
@@ -105,7 +103,7 @@
       </header>
       <div class="content">
         <?php if (empty($classes)): ?>
-          <p style="color: var(--color-text-secondary);">No classes found.</p>
+          <p class="muted">No classes found.</p>
         <?php else: ?>
           <div class="tablescroll"><div class="admintable classtable">
             <div class="row head">
@@ -152,16 +150,16 @@
           <input type="hidden" name="csrf" value="<?=$session->generateCsrf()?>">
           <input type="hidden" name="_action" value="create">
           <div class="form">
-            <label for="cc_name">Class Name</label>
-            <input type="text" id="cc_name" name="name" required placeholder="Morning Yoga" />
+            <label>Class Name</label>
+            <input type="text" name="name" required placeholder="Morning Yoga" />
           </div>
           <div class="form">
-            <label for="cc_type">Type</label>
-            <input type="text" id="cc_type" name="type" required placeholder="Yoga, HIIT, Spinning..." />
+            <label>Type</label>
+            <input type="text" name="type" required placeholder="Yoga, HIIT, Spinning..." />
           </div>
           <div class="form">
-            <label for="cc_trainer">Trainer</label>
-            <select id="cc_trainer" name="trainer_id">
+            <label>Trainer</label>
+            <select name="trainer_id">
               <option value="">No trainer</option>
               <?php foreach ($trainers as $t): ?>
                 <option value="<?=$t->id?>"><?= htmlspecialchars($t->name) ?></option>
@@ -169,8 +167,8 @@
             </select>
           </div>
           <div class="form">
-            <label for="cc_day">Day of Week</label>
-            <select id="cc_day" name="day_of_week" required>
+            <label>Day of Week</label>
+            <select name="day_of_week" required>
               <?php foreach ($days as $d): ?>
                 <option value="<?=$d?>"><?=$d?></option>
               <?php endforeach; ?>
@@ -178,23 +176,21 @@
           </div>
           <div class="formrow">
             <div class="form">
-              <label for="cc_start">Start Time</label>
-              <input type="time" id="cc_start" name="start_time" required />
+              <label>Start Time</label>
+              <input type="time" name="start_time" required />
             </div>
             <div class="form">
-              <label for="cc_end">End Time</label>
-              <input type="time" id="cc_end" name="end_time" required />
+              <label>End Time</label>
+              <input type="time" name="end_time" required />
             </div>
             <div class="form">
-              <label for="cc_cap">Capacity</label>
-              <input type="number" id="cc_cap" name="capacity" required min="1" value="20" />
+              <label>Capacity</label>
+              <input type="number" name="capacity" required min="1" value="20" />
             </div>
           </div>
           <div class="form">
-            <label for="cc_desc">Description
-              <span style="color:var(--color-text-muted); font-weight:400; text-transform:none">(optional)</span>
-            </label>
-            <textarea id="cc_desc" name="description" placeholder="Describe the class..."></textarea>
+            <label>Description <span class="optional">(optional)</span></label>
+            <textarea name="description" placeholder="Describe the class..."></textarea>
           </div>
           <button type="submit" class="btn primary full">Add Class</button>
         </form>

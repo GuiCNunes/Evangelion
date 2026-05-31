@@ -15,7 +15,7 @@
   $db = getDatabaseConnection();
 
   $activeType = isset($_GET['type']) ? trim($_GET['type']) : '';
-  $reviews    = Review::getAllReviews($db, $activeType !== '' ? $activeType : null);
+  $reviews = Review::getAllReviews($db, $activeType !== '' ? $activeType : null);
   $classTypes = Review::getDistinctClassTypes($db);
 
   $enrolledClasses = array();

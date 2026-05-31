@@ -132,6 +132,15 @@
       width: 3em;
       height: 3em;
     }
+
+    main.contact .split {
+      grid-template-columns: 1fr;
+      gap: var(--space-10);
+    }
+
+    main.contact .info h1 {
+      font-size: var(--fs-3xl);
+    }
   }
 
   @media (max-width: 640px) {

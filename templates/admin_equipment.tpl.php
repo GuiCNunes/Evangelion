@@ -59,7 +59,7 @@
                      value="<?=$editItem->quantity?>" />
             </div>
           </div>
-          <div style="display:flex; gap:var(--space-3)">
+          <div class="form-actions">
             <button type="submit" class="btn primary">Save Changes</button>
             <a href="admin_equipment.php" class="btn ghost">Cancel</a>
           </div>
@@ -75,7 +75,7 @@
       </header>
       <div class="content">
         <?php if (empty($equipment)): ?>
-          <p style="color: var(--color-text-secondary);">No equipment found.</p>
+          <p class="muted">No equipment found.</p>
         <?php else: ?>
           <div class="tablescroll"><div class="admintable equiptable">
             <div class="row head">

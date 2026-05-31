@@ -11,7 +11,7 @@
 
   require_once(__DIR__ . '/../database/connection.db.php');
 
-  $db     = getDatabaseConnection();
+  $db = getDatabaseConnection();
   $action = $_POST['_action'] ?? '';
 
   header('Location: ../pages/admin_analytics.php');

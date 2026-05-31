@@ -12,13 +12,13 @@
   require_once(__DIR__ . '/../database/connection.db.php');
   require_once(__DIR__ . '/../database/user.class.php');
 
-  $db   = getDatabaseConnection();
+  $db = getDatabaseConnection();
   $user = User::getUser($db, $session->getId());
 
   if (!$user)
     die(header('Location: ../pages/login.php'));
 
-  $name     = trim($_POST['name']     ?? '');
+  $name = trim($_POST['name'] ?? '');
   $username = trim($_POST['username'] ?? '');
 
   if ($name === '' || $username === '') {
@@ -33,7 +33,7 @@
 
   if (isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
     $allowed = ['image/jpeg', 'image/png', 'image/webp'];
-    $mime    = mime_content_type($_FILES['photo']['tmp_name']);
+    $mime = mime_content_type($_FILES['photo']['tmp_name']);
 
     if (!in_array($mime, $allowed, true)) {
       $session->addMessage('error', 'Photo must be a JPEG, PNG or WebP image.');
@@ -46,12 +46,12 @@
     if (!is_dir($dir))
       mkdir($dir, 0755, true);
 
-    $filename    = 'user_' . $user->id . '.' . $ext;
+    $filename = 'user_' . $user->id . '.' . $ext;
     move_uploaded_file($_FILES['photo']['tmp_name'], $dir . $filename);
     $user->photo = '../imgs/users/' . $filename;
   }
 
-  $user->name     = $name;
+  $user->name = $name;
   $user->username = $username;
   $user->save($db);
 
