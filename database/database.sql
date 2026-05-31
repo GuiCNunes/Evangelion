@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS ContactMessage;
 DROP TABLE IF EXISTS Review;
 DROP TABLE IF EXISTS Enrollment;
 DROP TABLE IF EXISTS FitnessClass;
@@ -64,6 +65,17 @@ CREATE TABLE Equipment (
     Type        TEXT NOT NULL,
     Status      TEXT NOT NULL DEFAULT 'available',
     Quantity    INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE TABLE ContactMessage (
+    MessageId   INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name        TEXT NOT NULL,
+    Email       TEXT NOT NULL,
+    Subject     TEXT NOT NULL,
+    Message     TEXT NOT NULL,
+    Status      TEXT NOT NULL DEFAULT 'unread',
+    AdminNote   TEXT,
+    CreatedAt   DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE INDEX IFK_FitnessClassTrainerId ON FitnessClass (TrainerId);
