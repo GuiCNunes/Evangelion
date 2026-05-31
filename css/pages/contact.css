@@ -71,13 +71,3 @@ main.contact .split > .card {
   max-width: 100%;
 }
 
-@media (max-width: 768px) {
-  main.contact .split {
-    grid-template-columns: 1fr;
-    gap: var(--space-10);
-  }
-
-  main.contact .info h1 {
-    font-size: var(--fs-3xl);
-  }
-}

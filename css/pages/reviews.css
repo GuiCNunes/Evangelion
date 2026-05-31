@@ -28,7 +28,7 @@
 .stars {
   color: var(--color-accent);
   font-size: var(--fs-base);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--ls-stars);
   line-height: 1;
 }
 
@@ -58,8 +58,8 @@
 }
 
 .reviews .author > img {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: var(--size-photo);
+  height: var(--size-photo);
   border-radius: var(--radius-full);
   object-fit: cover;
   border: 1px solid var(--color-border);

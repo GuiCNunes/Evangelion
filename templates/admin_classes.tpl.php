@@ -85,11 +85,11 @@
           </div>
           <div class="form">
             <label for="ec_desc">Description
-              <span style="color:var(--color-text-muted); font-weight:400; text-transform:none">(optional)</span>
+              <span class="optional">(optional)</span>
             </label>
             <textarea id="ec_desc" name="description"><?= htmlspecialchars($editClass->description ?? '') ?></textarea>
           </div>
-          <div style="display:flex; gap:var(--space-3)">
+          <div class="form-actions">
             <button type="submit" class="btn primary">Save Changes</button>
             <a href="admin_classes.php" class="btn ghost">Cancel</a>
           </div>
@@ -105,7 +105,7 @@
       </header>
       <div class="content">
         <?php if (empty($classes)): ?>
-          <p style="color: var(--color-text-secondary);">No classes found.</p>
+          <p class="muted">No classes found.</p>
         <?php else: ?>
           <div class="tablescroll"><div class="admintable classtable">
             <div class="row head">
@@ -192,7 +192,7 @@
           </div>
           <div class="form">
             <label for="cc_desc">Description
-              <span style="color:var(--color-text-muted); font-weight:400; text-transform:none">(optional)</span>
+              <span class="optional">(optional)</span>
             </label>
             <textarea id="cc_desc" name="description" placeholder="Describe the class..."></textarea>
           </div>

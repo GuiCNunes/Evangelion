@@ -132,7 +132,7 @@
           <textarea id="bio" name="bio" placeholder="Tell members about yourself..."><?= htmlspecialchars($user->bio ?? '') ?></textarea>
         </div>
         <div class="form">
-          <label for="specialization">Specializations <span style="text-transform:none; font-weight:400">(comma-separated)</span></label>
+          <label for="specialization">Specializations <span class="optional">(comma-separated)</span></label>
           <input type="text" id="specialization" name="specialization"
                  value="<?= htmlspecialchars($user->specialization ?? '') ?>"
                  placeholder="Yoga, HIIT, Pilates" />

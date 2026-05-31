@@ -1,20 +1,20 @@
 .message {
-  padding: 0.65rem 1rem;
+  padding: var(--padding-message);
   border-radius: var(--radius-sm);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
   margin-bottom: var(--space-5);
-  border: 1px solid transparent;
+  border: var(--border-width) solid transparent;
 }
 
 .message.success {
-  background-color: rgba(100, 180, 120, 0.12);
+  background-color: var(--color-success-bg);
   color: var(--color-green);
   border-color: var(--color-dark-green);
 }
 
 .message.error {
-  background-color: rgba(217, 133, 122, 0.12);
+  background-color: var(--color-error-bg);
   color: var(--color-red);
   border-color: var(--color-red-dim);
 }

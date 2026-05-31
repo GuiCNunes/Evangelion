@@ -50,7 +50,7 @@
       </header>
       <div class="content">
         <?php if (empty($topClasses)): ?>
-          <p style="color: var(--color-text-secondary);">No classes found.</p>
+          <p class="muted">No classes found.</p>
         <?php else: ?>
           <div class="tablescroll"><div class="admintable">
             <div class="row head">

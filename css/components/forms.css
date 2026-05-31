@@ -22,7 +22,7 @@
     .form > select,
     .form > textarea {
       width: 100%;
-      padding: 0.75rem 1rem;
+      padding: var(--padding-input);
       font-family: var(--font-body);
       font-size: var(--fs-base);
       font-weight: var(--fw-regular);
@@ -52,14 +52,14 @@
       appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a756f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 1rem center;
-      padding-right: 2.5rem;
+      background-position: right var(--space-4) center;
+      padding-right: var(--space-10);
       cursor: pointer;
     }
 
     .form > textarea {
       resize: vertical;
-      min-height: 7rem;
+      min-height: var(--height-textarea);
       line-height: var(--lh-relaxed);
     }
 
