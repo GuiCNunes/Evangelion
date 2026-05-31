@@ -30,7 +30,6 @@
 - [x] Membership Plans — members can browse and select a plan (Basic, Intermediate, Premium).
 - [x] Admin Analytics Dashboard — most popular classes, equipment status, enrollment metrics.
 - [x] REST API — public JSON endpoints for classes, trainers and equipment.
-- [x] AJAX — schedule filters, enroll/cancel, reviews and contact form update without page reload.
 
 ## Security
 
